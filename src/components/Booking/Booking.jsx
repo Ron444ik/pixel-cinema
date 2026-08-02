@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { motion } from 'framer-motion'
 import { FaPhone, FaTelegramPlane, FaClock, FaMapMarkerAlt } from 'react-icons/fa'
+import { siteInfo } from '../../data/siteInfo'
+import { isValidRussianPhone } from '../../utils/phone'
 import './Booking.css'
 
 const Booking = () => {
@@ -33,13 +35,11 @@ const Booking = () => {
   const today = new Date().toISOString().split('T')[0]
 
   // Обработка отправки формы
-  const onSubmit = async (data) => {
+  const onSubmit = async () => {
     setIsLoading(true)
 
     // Имитация отправки на сервер
     await new Promise((resolve) => setTimeout(resolve, 1500))
-
-    console.log('Данные формы:', data)
 
     setIsLoading(false)
     setIsSubmitted(true)
@@ -56,6 +56,9 @@ const Booking = () => {
       <div className="container">
         {/* Заголовок секции */}
         <h2 className="section-title">ЗАБРОНИРОВАТЬ ЗАЛ</h2>
+        <p className="booking__demo-note">
+          Демо-форма — введённые данные никуда не отправляются.
+        </p>
 
         {/* Сообщение об успешной отправке */}
         {isSubmitted && (
@@ -65,7 +68,7 @@ const Booking = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
           >
-            ✅ Заявка успешно отправлена! Мы свяжемся с вами в ближайшее время.
+            Демо-сценарий завершён: форма работает, данные не отправлены.
           </motion.div>
         )}
 
@@ -111,13 +114,11 @@ const Booking = () => {
                   id="phone"
                   type="tel"
                   className={`form-input ${errors.phone ? 'form-input--error' : ''}`}
-                  placeholder="+7 (XXX) XXX-XX-XX"
+                  placeholder="+7 (999) 123-45-67"
                   {...register('phone', {
                     required: 'Телефон обязателен',
-                    pattern: {
-                      value: /^\+7\d{10}$/,
-                      message: 'Формат: +7XXXXXXXXXX',
-                    },
+                    validate: (value) =>
+                      isValidRussianPhone(value) || 'Формат: +7 (999) 123-45-67',
                   })}
                 />
                 {errors.phone && (
@@ -271,7 +272,7 @@ const Booking = () => {
                 <div>
                   <p className="booking__contact-label">Адрес:</p>
                   <p className="booking__contact-value">
-                    г. Ярославль, центр города
+                    {siteInfo.address}
                   </p>
                 </div>
               </div>
@@ -282,7 +283,7 @@ const Booking = () => {
                 <div>
                   <p className="booking__contact-label">Телефон:</p>
                   <span className="booking__contact-value">
-                    +7 (980) 702-XX-XX
+                    {siteInfo.phone}
                   </span>
                 </div>
               </div>
@@ -292,14 +293,9 @@ const Booking = () => {
                 <FaTelegramPlane className="booking__contact-icon" />
                 <div>
                   <p className="booking__contact-label">Telegram:</p>
-                  <a
-                    href="https://t.me/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="booking__contact-value booking__contact-value--link"
-                  >
-                    @pixel_cinema
-                  </a>
+                  <span className="booking__contact-value">
+                    {siteInfo.telegram} · демо-ссылка
+                  </span>
                 </div>
               </div>
 
@@ -319,15 +315,15 @@ const Booking = () => {
 
         {/* Нижний блок — карта на всю ширину */}
         <div className="booking__bottom" data-aos="fade-up" data-aos-delay="200">
-          <h3 className="booking__map-title">📍 Как нас найти</h3>
+          <h3 className="booking__map-title">📍 Ярославль · демо-локация</h3>
           <div className="booking__map">
             <iframe
-              src="https://yandex.ru/map-widget/v1/?ll=39.8735%2C57.6299&z=16&pt=39.8735%2C57.6299%2Cpm2gnm&lang=ru_RU"
+              src="https://yandex.ru/map-widget/v1/?ll=39.8735%2C57.6299&z=13&lang=ru_RU"
               width="100%"
               height="100%"
               frameBorder="0"
               allowFullScreen={true}
-              title="PIXEL — Антикинотеатр на карте"
+              title="Демонстрационная карта Ярославля"
               loading="lazy"
             />
           </div>

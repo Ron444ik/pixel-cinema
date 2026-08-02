@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { FaTelegramPlane, FaVk } from 'react-icons/fa'
 import { FiMenu, FiX } from 'react-icons/fi'
 import MusicPlayer from '../MusicPlayer/MusicPlayer'
+import { siteInfo } from '../../data/siteInfo'
 import './Navbar.css'
 
 const Navbar = () => {
@@ -39,10 +40,10 @@ const Navbar = () => {
           </ul>
 
           <div className="navbar__contacts">
-            <span className="navbar__phone">+7 (980) 702-XX-XX</span>
+            <span className="navbar__phone">{siteInfo.phone}</span>
             <div className="navbar__socials">
-              <a href="https://t.me/" target="_blank" rel="noopener noreferrer" className="navbar__social-link"><FaTelegramPlane /></a>
-              <a href="https://vk.com/" target="_blank" rel="noopener noreferrer" className="navbar__social-link"><FaVk /></a>
+              <span className="navbar__social-link navbar__social-link--disabled" aria-label="Telegram — демо-ссылка" title="Демо-ссылка"><FaTelegramPlane /></span>
+              <span className="navbar__social-link navbar__social-link--disabled" aria-label="VK — демо-ссылка" title="Демо-ссылка"><FaVk /></span>
             </div>
             <div className="navbar__music"><MusicPlayer /></div>
           </div>
@@ -63,10 +64,10 @@ const Navbar = () => {
           <li className="navbar__mobile-menu-item" onClick={() => scrollToSection('booking')}>Контакты</li>
         </ul>
         <div className="navbar__mobile-contacts">
-          <span className="navbar__phone">+7 (980) 702-XX-XX</span>
+          <span className="navbar__phone">{siteInfo.phone}</span>
           <div className="navbar__socials">
-            <a href="https://t.me/" target="_blank" rel="noopener noreferrer" className="navbar__social-link"><FaTelegramPlane /></a>
-            <a href="https://vk.com/" target="_blank" rel="noopener noreferrer" className="navbar__social-link"><FaVk /></a>
+            <span className="navbar__social-link navbar__social-link--disabled" aria-label="Telegram — демо-ссылка" title="Демо-ссылка"><FaTelegramPlane /></span>
+            <span className="navbar__social-link navbar__social-link--disabled" aria-label="VK — демо-ссылка" title="Демо-ссылка"><FaVk /></span>
           </div>
           <div className="navbar__music"><MusicPlayer /></div>
         </div>

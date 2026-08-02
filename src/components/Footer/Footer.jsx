@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { FaTelegramPlane, FaVk, FaPhone, FaEnvelope, FaMapMarkerAlt, FaArrowUp } from 'react-icons/fa'
+import { siteInfo } from '../../data/siteInfo'
 import './Footer.css'
 
 const Footer = () => {
@@ -123,21 +124,21 @@ const Footer = () => {
               <ul className="footer__contacts">
                 <li className="footer__contact-item">
                   <FaMapMarkerAlt className="footer__contact-icon" />
-                  <span>г. Ярославль, центр города</span>
+                  <span>{siteInfo.address}</span>
                 </li>
                 <li className="footer__contact-item">
                   <FaPhone className="footer__contact-icon" />
                   <span className="footer__contact-link">
-                    +7 (980) 702-XX-XX
+                    {siteInfo.phone}
                   </span>
                 </li>
                 <li className="footer__contact-item">
                   <FaEnvelope className="footer__contact-icon" />
                   <a
-                    href="mailto:info@pixel-cinema.ru"
+                    href={`mailto:${siteInfo.email}`}
                     className="footer__contact-link"
                   >
-                    info@pixel-cinema.ru
+                    {siteInfo.email}
                   </a>
                 </li>
               </ul>
@@ -147,26 +148,22 @@ const Footer = () => {
             <div className="footer__column">
               <h4 className="footer__column-title">Соцсети</h4>
               <div className="footer__socials">
-                <a
-                  href="https://vk.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer__social-link"
+                <span
+                  className="footer__social-link footer__social-link--disabled"
                   aria-label="VK"
+                  title="Демо-ссылка"
                 >
                   <FaVk />
                   <span>VK</span>
-                </a>
-                <a
-                  href="https://t.me/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer__social-link"
+                </span>
+                <span
+                  className="footer__social-link footer__social-link--disabled"
                   aria-label="Telegram"
+                  title="Демо-ссылка"
                 >
                   <FaTelegramPlane />
                   <span>Telegram</span>
-                </a>
+                </span>
               </div>
             </div>
           </div>
@@ -177,9 +174,10 @@ const Footer = () => {
 
         {/* Копирайт и кнопка наверх */}
         <div className="footer__bottom">
-          <p className="footer__copyright">
-            © 2024 PIXEL. Все права защищены.
-          </p>
+          <div className="footer__legal">
+            <p className="footer__copyright">© 2026 PIXEL</p>
+            <p className="footer__demo-note">{siteInfo.disclaimer}</p>
+          </div>
           <motion.button
             className="footer__scroll-top"
             onClick={scrollToTop}

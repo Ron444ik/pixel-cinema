@@ -102,7 +102,7 @@ const Halls = () => {
           ref={swiperRef}
           spaceBetween={20}
           slidesPerView={1}
-          loop={true}
+          loop={false}
           autoplay={{
             delay: 4000,
             disableOnInteraction: false,

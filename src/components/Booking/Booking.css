@@ -7,6 +7,13 @@
   position: relative;
 }
 
+.booking__demo-note {
+  margin: -18px 0 24px;
+  color: var(--text-gray);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
 /* ===================================
    СООБЩЕНИЕ ОБ УСПЕХЕ
    =================================== */
@@ -297,6 +304,11 @@
 
 /* Мобильные устройства */
 @media (max-width: 600px) {
+  .booking__demo-note {
+    margin: -10px 0 18px;
+    font-size: 0.78rem;
+  }
+
   .booking__form {
     padding: 15px;
   }
