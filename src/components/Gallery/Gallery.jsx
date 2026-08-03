@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion'
 import './Gallery.css'
 
-const Gallery = () => {
+const Gallery = ({ variant = 'classic' }) => {
+  const isPolished = variant === 'polished'
   // Массив фото для бегущей строки (дублируем для бесшовной прокрутки)
   const photos = [
     { id: 1, src: '/images/5.jpg', alt: 'Фото 5' },
@@ -21,7 +22,7 @@ const Gallery = () => {
   ]
 
   return (
-    <section className="gallery">
+    <section className={`gallery${isPolished ? ' gallery--polished' : ''}`}>
       <div className="gallery__title-wrapper">
         <h2 className="section-title">АТМОСФЕРА PIXEL</h2>
       </div>

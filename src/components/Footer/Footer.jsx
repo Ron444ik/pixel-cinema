@@ -4,7 +4,8 @@ import { FaTelegramPlane, FaVk, FaPhone, FaEnvelope, FaMapMarkerAlt, FaArrowUp }
 import { siteInfo } from '../../data/siteInfo'
 import './Footer.css'
 
-const Footer = () => {
+const Footer = ({ variant = 'classic' }) => {
+  const isPolished = variant === 'polished'
   // Состояние для кнопки "Наверх"
   const [showScrollTop, setShowScrollTop] = useState(false)
 
@@ -28,7 +29,7 @@ const Footer = () => {
   }
 
   return (
-    <footer className="footer">
+    <footer className={`footer${isPolished ? ' footer--polished' : ''}`}>
       <div className="container">
         <div className="footer__wrapper">
           {/* Левая часть — логотип и слоган */}
@@ -42,7 +43,7 @@ const Footer = () => {
           {/* Три колонки */}
           <div className="footer__columns">
             {/* Навигация */}
-            <div className="footer__column">
+            <div className="footer__column footer__column--navigation">
               <h4 className="footer__column-title">Навигация</h4>
               <ul className="footer__links">
                 <li>
@@ -119,7 +120,7 @@ const Footer = () => {
             </div>
 
             {/* Контакты */}
-            <div className="footer__column">
+            <div className="footer__column footer__column--contacts">
               <h4 className="footer__column-title">Контакты</h4>
               <ul className="footer__contacts">
                 <li className="footer__contact-item">
@@ -145,7 +146,7 @@ const Footer = () => {
             </div>
 
             {/* Соцсети */}
-            <div className="footer__column">
+            <div className="footer__column footer__column--socials">
               <h4 className="footer__column-title">Соцсети</h4>
               <div className="footer__socials">
                 <span

@@ -6,7 +6,8 @@ import { siteInfo } from '../../data/siteInfo'
 import { isValidRussianPhone } from '../../utils/phone'
 import './Booking.css'
 
-const Booking = () => {
+const Booking = ({ variant = 'classic' }) => {
+  const isPolished = variant === 'polished'
   // Состояние для отображения успешной отправки
   const [isSubmitted, setIsSubmitted] = useState(false)
 
@@ -52,7 +53,7 @@ const Booking = () => {
   }
 
   return (
-    <section className="booking" id="booking" data-aos="fade-up">
+    <section className={`booking${isPolished ? ' booking--polished' : ''}`} id="booking" data-aos="fade-up">
       <div className="container">
         {/* Заголовок секции */}
         <h2 className="section-title">ЗАБРОНИРОВАТЬ ЗАЛ</h2>
@@ -315,7 +316,9 @@ const Booking = () => {
 
         {/* Нижний блок — карта на всю ширину */}
         <div className="booking__bottom" data-aos="fade-up" data-aos-delay="200">
-          <h3 className="booking__map-title">📍 Ярославль · демо-локация</h3>
+          <h3 className="booking__map-title">
+            {isPolished ? 'Ярославль · демо-локация' : '📍 Ярославль · демо-локация'}
+          </h3>
           <div className="booking__map">
             <iframe
               src="https://yandex.ru/map-widget/v1/?ll=39.8735%2C57.6299&z=13&lang=ru_RU"

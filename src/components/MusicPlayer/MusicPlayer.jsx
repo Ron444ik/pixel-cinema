@@ -1,91 +1,45 @@
-import { useState, useRef, useEffect, useCallback } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { createMusicPlayback } from '../../utils/musicPlayback'
 import './MusicPlayer.css'
 
-const MusicPlayer = () => {
+const MusicPlayer = ({ variant = 'classic' }) => {
   const [isPlaying, setIsPlaying] = useState(false)
   const [volume, setVolume] = useState(0.15)
-  const audioRef = useRef(null)
-  const startedRef = useRef(false)
+  const playbackRef = useRef(null)
+  const isCinematic = variant === 'cinematic'
 
-  const startMusic = useCallback(() => {
-    if (startedRef.current) return
-    startedRef.current = true
-
-    const audio = new Audio('/audio/music.mp3')
-    audio.loop = false
-    audio.volume = volume * 2.5
-    audioRef.current = audio
-
-    audio.play().then(() => {
-      setIsPlaying(true)
-    }).catch(() => {
-      startedRef.current = false
+  if (!playbackRef.current) {
+    playbackRef.current = createMusicPlayback({
+      createAudio: () => new Audio('/audio/music.mp3'),
+      onPlayingChange: setIsPlaying,
+      initialVolume: volume,
     })
+  }
 
-    audio.onended = () => {
-      audioRef.current = null
-      setIsPlaying(false)
-    }
-  }, [volume])
-
-  // Запуск при любом взаимодействии (скролл, колёсико, тач, клавиатура)
-  useEffect(() => {
-    let removed = false
-
-    const handler = () => {
-      if (removed || startedRef.current) return
-      startMusic()
-    }
-
-    document.addEventListener('wheel', handler, { passive: true })
-    document.addEventListener('touchmove', handler, { passive: true })
-    document.addEventListener('keydown', handler, { passive: true })
-    document.addEventListener('click', handler, { passive: true })
-
-    return () => {
-      removed = true
-      document.removeEventListener('wheel', handler)
-      document.removeEventListener('touchmove', handler)
-      document.removeEventListener('keydown', handler)
-      document.removeEventListener('click', handler)
-    }
-  }, [startMusic])
+  useEffect(() => () => {
+    playbackRef.current?.dispose()
+  }, [])
 
   // Обновляем громкость
   useEffect(() => {
-    if (audioRef.current) {
-      audioRef.current.volume = volume * 2.5
-    }
+    playbackRef.current?.setVolume(volume)
   }, [volume])
 
-  // Выключение/включение кнопкой
-  const toggleMusic = useCallback(() => {
-    if (isPlaying) {
-      audioRef.current?.pause()
-      audioRef.current = null
-      setIsPlaying(false)
+  const toggleMusic = async () => {
+    if (playbackRef.current.isPlaying()) {
+      playbackRef.current.pause()
     } else {
-      startedRef.current = true
-      const audio = new Audio('/audio/music.mp3')
-      audio.loop = false
-      audio.volume = volume * 2.5
-      audioRef.current = audio
-      audio.play().catch(() => {})
-      setIsPlaying(true)
-
-      audio.onended = () => {
-        audioRef.current = null
-        setIsPlaying(false)
-      }
+      await playbackRef.current.play().catch(() => {})
     }
-  }, [isPlaying, volume])
+  }
 
   return (
-    <div className={`music-player ${isPlaying ? 'music-player--playing' : ''}`}>
+    <div className={`music-player${isCinematic ? ' music-player--cinematic' : ''}${isPlaying ? ' music-player--playing' : ''}`}>
       <button
         className="music-player__btn"
         onClick={toggleMusic}
         aria-label={isPlaying ? 'Выключить музыку' : 'Включить музыку'}
+        title={isPlaying ? 'Выключить музыку' : 'Включить музыку'}
         type="button"
       >
         <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor">
@@ -109,11 +63,11 @@ const MusicPlayer = () => {
           )}
         </svg>
         <span className="music-player__text">
-          {isPlaying ? 'OFF' : 'ON'}
+          {isCinematic ? 'Музыка' : (isPlaying ? 'OFF' : 'ON')}
         </span>
       </button>
 
-      {isPlaying && (
+      {isPlaying && !isCinematic && (
         <div className="music-player__volume">
           <input
             type="range"

@@ -41,7 +41,7 @@ export const packagesData = [
     name: 'День рождения',
     icon: '🎉',
     duration: '5 часов',
-    hall: 'Большой / VIP',
+    hall: 'Большой зал',
     includes: ['Зал на выбор', 'Караоке', 'Игры', 'Украшение зала'],
     price: 7500,
     oldPrice: 8500,

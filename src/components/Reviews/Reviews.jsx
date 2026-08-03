@@ -31,12 +31,13 @@ const ReviewCard = ({ review }) => (
   </div>
 )
 
-const Reviews = () => {
+const Reviews = ({ variant = 'classic' }) => {
+  const isPolished = variant === 'polished'
   // Дублируем отзывы для бесшовной прокрутки
   const duplicatedReviews = [...reviewsData, ...reviewsData]
 
   return (
-    <section className="reviews" id="reviews" data-aos="fade-up">
+    <section className={`reviews${isPolished ? ' reviews--polished' : ''}`} id="reviews" data-aos="fade-up">
       <div className="container">
         {/* Заголовок секции */}
         <h2 className="section-title">ОТЗЫВЫ</h2>

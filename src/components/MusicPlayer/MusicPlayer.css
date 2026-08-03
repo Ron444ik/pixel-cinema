@@ -62,6 +62,44 @@
   letter-spacing: 1px;
 }
 
+.music-player--cinematic .music-player__btn {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.82);
+  font-family: var(--font-text);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  image-rendering: auto;
+}
+
+.music-player--cinematic .music-player__btn:hover {
+  border-color: rgba(255, 215, 0, 0.5);
+  background: rgba(255, 215, 0, 0.09);
+  color: var(--accent-yellow);
+  box-shadow: none;
+  transform: none;
+}
+
+.music-player--cinematic.music-player--playing .music-player__btn {
+  border-color: rgba(255, 215, 0, 0.7);
+  background: rgba(255, 215, 0, 0.13);
+  color: var(--accent-yellow);
+  box-shadow: none;
+  animation: none;
+}
+
+.music-player--cinematic .music-player__text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* ===================================
    ПОЛЗУНОК ГРОМКОСТИ
    =================================== */
@@ -115,6 +153,10 @@
   .navbar__music {
     margin-left: 15px;
   }
+
+  .navbar__music--cinematic {
+    margin-left: 0;
+  }
 }
 
 /* На мобильных */
@@ -130,5 +172,9 @@
 
   .navbar__music {
     margin-top: 15px;
+  }
+
+  .navbar__mobile-actions .navbar__music {
+    margin-top: 0;
   }
 }

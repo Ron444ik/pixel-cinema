@@ -161,3 +161,97 @@
     -webkit-user-select: none;
   }
 }
+
+/* ===================================
+   ОБНОВЛЁННАЯ ВЕРСИЯ — ФОТО И ДВИЖЕНИЕ СОХРАНЕНЫ
+   =================================== */
+.gallery--polished {
+  padding: 90px 0 96px;
+  background: #111112;
+}
+
+.gallery--polished .gallery__title-wrapper {
+  margin-bottom: 24px;
+}
+
+.gallery--polished .section-title {
+  margin-bottom: 0;
+  color: #f7f7f5;
+  font-family: var(--font-text);
+  font-size: clamp(2.55rem, 4.8vw, 4rem);
+  font-weight: 780;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.gallery--polished .section-title::after {
+  width: 42px;
+  height: 3px;
+  margin-top: 18px;
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+.gallery--polished .gallery__marquee {
+  padding: 26px 0 30px;
+}
+
+.gallery--polished .gallery__marquee::before {
+  background: linear-gradient(to right, #111112, transparent);
+}
+
+.gallery--polished .gallery__marquee::after {
+  background: linear-gradient(to left, #111112, transparent);
+}
+
+.gallery--polished .gallery__item {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.18);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.gallery--polished .gallery__item:hover {
+  z-index: 10;
+  border-color: rgba(255, 215, 0, 0.32);
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.25);
+  transform: scale(1.05);
+}
+
+.gallery--polished .gallery__item img {
+  filter: brightness(0.96) saturate(1.03);
+}
+
+.gallery--polished .gallery__item:hover img {
+  filter: brightness(1.03) saturate(1.04);
+}
+
+@media (max-width: 768px) {
+  .gallery--polished {
+    padding: 76px 0 80px;
+  }
+
+  .gallery--polished .gallery__item {
+    border-radius: 14px;
+  }
+
+  .gallery--polished .gallery__item:hover {
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.18);
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery--polished {
+    padding: 64px 0 68px;
+  }
+
+  .gallery--polished .section-title {
+    padding: 0 18px;
+    font-size: 2.4rem;
+  }
+
+  .gallery--polished .gallery__title-wrapper {
+    margin-bottom: 18px;
+  }
+}

@@ -245,3 +245,207 @@
     font-size: 0.75rem;
   }
 }
+
+/* ===================================
+   ОБНОВЛЁННАЯ ВЕРСИЯ — ПРЕЖНЯЯ СТРУКТУРА
+   =================================== */
+.halls--polished {
+  padding: 96px 0 108px;
+  background:
+    radial-gradient(circle at 50% 12%, rgba(255, 215, 0, 0.04), transparent 34%),
+    #0c0c0d;
+}
+
+.halls--polished .section-title {
+  margin-bottom: 42px;
+  color: #f7f7f5;
+  font-family: var(--font-text);
+  font-size: clamp(2.55rem, 4.8vw, 4rem);
+  font-weight: 780;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.halls--polished .section-title::after {
+  width: 42px;
+  height: 3px;
+  margin-top: 18px;
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+.halls--polished .halls__grid--desktop {
+  gap: 18px;
+}
+
+.halls--polished .hall-card {
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background: #19191a;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.18);
+}
+
+.halls--polished .hall-card:hover {
+  border-color: rgba(255, 215, 0, 0.36);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.24);
+}
+
+.halls--polished .hall-card__image-wrapper {
+  aspect-ratio: 4 / 3;
+}
+
+.halls--polished .hall-card:hover .hall-card__image {
+  transform: scale(1.035);
+}
+
+.halls--polished .hall-card__badge {
+  top: 16px;
+  left: 16px;
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background: rgba(10, 10, 11, 0.76);
+  color: #fff;
+  font-family: var(--font-text);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.01em;
+  box-shadow: none;
+  backdrop-filter: blur(12px);
+}
+
+.halls--polished .hall-card__info {
+  flex: 1;
+  padding: 22px;
+  gap: 11px;
+}
+
+.halls--polished .hall-card__row {
+  min-height: 34px;
+  padding: 5px 0 9px;
+  border-bottom-color: rgba(255, 255, 255, 0.075);
+}
+
+.halls--polished .hall-card__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.78rem;
+}
+
+.halls--polished .hall-card__label svg {
+  flex: 0 0 auto;
+  color: var(--accent-yellow);
+  font-size: 0.86rem;
+}
+
+.halls--polished .hall-card__value {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.8rem;
+}
+
+.halls--polished .hall-card__features {
+  min-height: 54px;
+  align-content: flex-start;
+  gap: 6px;
+  margin: 5px 0 2px;
+}
+
+.halls--polished .hall-card__feature {
+  padding: 6px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 0.68rem;
+}
+
+.halls--polished .hall-card__feature:hover {
+  border-color: rgba(255, 215, 0, 0.28);
+  background: rgba(255, 215, 0, 0.08);
+  color: var(--accent-yellow);
+  box-shadow: none;
+}
+
+.halls--polished .hall-card__price-row {
+  justify-content: flex-start;
+  margin-top: auto;
+  padding-top: 7px;
+}
+
+.halls--polished .hall-card__price {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-family: var(--font-text);
+  font-size: 1.18rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-shadow: none;
+}
+
+.halls--polished .hall-card__btn {
+  min-height: 48px;
+  margin-top: 7px;
+  padding: 13px 16px;
+  border: 1px solid var(--accent-yellow);
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  box-shadow: none;
+}
+
+.halls--polished .hall-card__btn:hover {
+  background: #ffe247;
+  box-shadow: 0 12px 28px rgba(255, 215, 0, 0.14);
+}
+
+.halls--polished .halls__swiper--mobile .swiper-pagination-bullet-active {
+  box-shadow: none;
+}
+
+@media (max-width: 900px) {
+  .halls--polished {
+    padding: 82px 0 90px;
+  }
+
+  .halls--polished .halls__swiper--mobile {
+    padding-top: 6px;
+  }
+
+  .halls--polished .hall-card__features {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .halls--polished {
+    padding: 70px 0 76px;
+  }
+
+  .halls--polished .section-title {
+    margin-bottom: 30px;
+    font-size: 2.55rem;
+  }
+
+  .halls--polished .hall-card__badge {
+    padding: 8px 10px;
+    font-size: 0.7rem;
+  }
+
+  .halls--polished .hall-card__info {
+    padding: 20px;
+  }
+
+  .halls--polished .hall-card__price {
+    font-size: 1.1rem;
+  }
+
+  .halls--polished .hall-card__btn {
+    padding: 12px 14px;
+    font-size: 0.76rem;
+  }
+}

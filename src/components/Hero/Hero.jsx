@@ -143,7 +143,7 @@ const Hero = () => {
         <div className="hero__metrics" ref={metricsRef}>
           {/* Метрика 1: Цена */}
           <div className="hero__metric">
-            <div className="hero__metric-value">от&#160;290₽/час</div>
+            <div className="hero__metric-value">от&#160;700₽/час</div>
             <div className="hero__metric-label">за человека</div>
           </div>
 

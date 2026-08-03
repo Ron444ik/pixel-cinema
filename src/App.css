@@ -208,54 +208,9 @@ select {
   animation: glitch 2s infinite;
 }
 
-/* ===================================
-   ЛЕТАЮЩИЕ ПИКСЕЛИ НА ВСЁМ САЙТЕ
-   =================================== */
 .app {
   position: relative;
   overflow-x: hidden;
-}
-
-.app__pixels-bg {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.app__pixel {
-  position: absolute;
-  bottom: -10px;
-  background: var(--accent-yellow);
-  border-radius: 0;
-  animation: pixelFloatSite linear infinite;
-}
-
-@keyframes pixelFloatSite {
-  0% {
-    transform: translateY(0) rotate(0deg);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-100vh) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-/* Контент поверх пикселей */
-.app > *:not(.app__pixels-bg) {
-  position: relative;
-  z-index: 1;
 }
 
 /* ===================================
