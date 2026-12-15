@@ -309,7 +309,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .navbar__menu,
   .navbar__contacts {
     display: none;
