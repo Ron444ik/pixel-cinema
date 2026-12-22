@@ -1,107 +1,74 @@
-import { motion } from 'framer-motion'
-import {
-  FaBirthdayCake,
-  FaDice,
-  FaFilm,
-  FaGamepad,
-  FaMicrophone,
-  FaPizzaSlice,
-} from 'react-icons/fa'
+import { useState } from 'react'
+import { ActivityIcon } from './ActivityIcon'
 import './About.css'
 
-const About = ({ variant = 'classic' }) => {
-  const isPolished = variant === 'polished'
-  const features = [
-    {
-      icon: '🎬',
-      PolishedIcon: FaFilm,
-      title: 'Кино',
-      text: 'Огромный экран и объёмный звук — эффект присутствия гарантирован',
-    },
-    {
-      icon: '🎮',
-      PolishedIcon: FaGamepad,
-      title: 'Игры',
-      text: 'PS4 и PS5 — играй с друзьями в любимые игры',
-    },
-    {
-      icon: '🎤',
-      PolishedIcon: FaMicrophone,
-      title: 'Караоке',
-      text: 'Профессиональная система караоке с огромной библиотекой',
-    },
-    {
-      icon: '🎲',
-      PolishedIcon: FaDice,
-      title: 'Настолки',
-      text: 'Большая коллекция настольных игр для компании любого размера',
-    },
-    {
-      icon: '🍕',
-      PolishedIcon: FaPizzaSlice,
-      title: 'Своя еда',
-      text: 'Приноси свою еду и напитки — никаких ограничений',
-    },
-    {
-      icon: '🎉',
-      PolishedIcon: FaBirthdayCake,
-      title: 'Праздники',
-      text: 'Отмечай день рождения, корпоратив или просто вечеринку',
-    },
-  ]
+const activities = [
+  { id: 'cinema', title: 'Кино', text: 'Смотрите фильмы на большом экране с объёмным звуком.' },
+  { id: 'games', title: 'Игры', text: 'Играйте с друзьями на PS4 и PS5 в отдельном зале.' },
+  { id: 'karaoke', title: 'Караоке', text: 'Выберите любимую песню и спойте её вместе с друзьями.' },
+  { id: 'dice', title: 'Настолки', text: 'Выбирайте настольные игры для двоих или целой компании.' },
+  { id: 'pizza', title: 'Своя еда', text: 'Берите с собой любимые закуски и напитки.' },
+  { id: 'party', title: 'Праздники', text: 'Отметьте день рождения или соберите коллег на корпоратив.' },
+]
+
+function About() {
+  const [active, setActive] = useState(activities[1])
+
+  const handleKeyDown = (event, index) => {
+    const offsets = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -3, ArrowDown: 3 }
+    const offset = offsets[event.key]
+    if (!offset) return
+    event.preventDefault()
+    const next = (index + offset + activities.length) % activities.length
+    setActive(activities[next])
+    event.currentTarget.parentElement.children[next].focus({ preventScroll: true })
+  }
 
   return (
-    <section className={`about${isPolished ? ' about--polished' : ''}`} id="about" data-aos="fade-up">
-      <div className="container">
-        {/* Заголовок секции */}
-        <h2 className="section-title">О НАС</h2>
+    <section className="about" id="about" aria-labelledby="about-title">
+      <div className="container about__layout">
+        <header className="about__intro">
+          <h2 id="about-title">О нас</h2>
+          <p className="about__description">
+            Соберитесь вдвоём или компанией до 15 человек. В&nbsp;PIXEL вы платите только за время.
+          </p>
+        </header>
 
-        {/* Описание */}
-        <div className="about__description">
-          <motion.p
-            className="about__text"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <strong>PIXEL</strong> — первый антикинотеатр в Ярославле, где ты сам
-            выбираешь, чем заниматься. Мы создали уникальное пространство для тех,
-            кто любит <em>кино, игры и весёлый отдых</em>.
-          </motion.p>
-
-          <motion.p
-            className="about__text"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.15, duration: 0.6 }}
-          >
-            У нас <strong>3 зала</strong> разной вместимости — от уютного зала
-            для двоих до просторного большого зала для компании. Бронируй зал,
-            приходи с друзьями и наслаждайся — <em>оплата только за время</em>!
-          </motion.p>
+        <div className="about__choices" role="group" aria-label="Занятия в PIXEL">
+          {activities.map((activity, index) => (
+            <button
+              key={activity.id}
+              type="button"
+              aria-pressed={activity === active}
+              aria-controls="activity-preview"
+              onPointerMove={event => {
+                if (event.pointerType === 'mouse' && activity !== active) setActive(activity)
+              }}
+              onClick={() => setActive(activity)}
+              onKeyDown={event => handleKeyDown(event, index)}
+            >
+              <ActivityIcon name={activity.id} />
+              {activity.title}
+            </button>
+          ))}
         </div>
 
-        {/* Преимущества */}
-        <div className="about__features">
-          {features.map((feature, index) => (
-            <motion.div
-              key={feature.title}
-              className="about__feature pixel-border"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1, duration: 0.5 }}
-              whileHover={{ y: -5 }}
-            >
-              <div className="about__feature-icon">
-                {isPolished ? <feature.PolishedIcon aria-hidden="true" /> : feature.icon}
+        <div className="about__preview" id="activity-preview">
+          <div className="about__stage" aria-hidden="true">
+            {activities.map(activity => (
+              <div
+                key={activity.id}
+                className={`about__item about__item--${activity.id}`}
+                data-active={activity === active}
+              >
+                <ActivityIcon name={activity.id} />
               </div>
-              <h3 className="about__feature-title">{feature.title}</h3>
-              <p className="about__feature-text">{feature.text}</p>
-            </motion.div>
-          ))}
+            ))}
+          </div>
+          <div className="about__caption" aria-live="polite" aria-atomic="true">
+            <h3>{active.title}</h3>
+            <p>{active.text}</p>
+          </div>
         </div>
       </div>
     </section>

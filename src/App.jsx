@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import AOS from 'aos'
 import 'aos/dist/aos.css'
 
@@ -6,6 +6,7 @@ import 'aos/dist/aos.css'
 import Navbar from './components/Navbar/Navbar'
 import CinematicHero from './components/CinematicHero/CinematicHero'
 import About from './components/About/About'
+import { ActivityDefinitions } from './components/About/ActivityIcon'
 import Halls from './components/Halls/Halls'
 import Prices from './components/Prices/Prices'
 import Reviews from './components/Reviews/Reviews'
@@ -14,9 +15,21 @@ import Booking from './components/Booking/Booking'
 import Footer from './components/Footer/Footer'
 import { getComparedSections } from './utils/heroVariant'
 
+import { scrollToSection } from './utils/scrollToSection'
 import './App.css'
 
 function App() {
+  const [bookingRequest, setBookingRequest] = useState(null)
+  const bookHall = hall => {
+    setBookingRequest({ value: hall.bookingValue })
+    scrollToSection('booking')
+  }
+
+  const bookPackage = (pkg, hall) => {
+    setBookingRequest({ package: pkg, value: hall })
+    scrollToSection('booking')
+  }
+
   const comparedSections = getComparedSections()
 
   // Инициализация AOS (Animate On Scroll)
@@ -30,20 +43,21 @@ function App() {
 
   return (
     <div className="app">
+      <ActivityDefinitions />
       {/* Навигация */}
       <Navbar variant={comparedSections.navbar} />
       
       {/* Главный экран */}
-      <CinematicHero />
+      <CinematicHero onBook={bookHall} />
       
       {/* Секция о нас */}
       <About variant={comparedSections.about} />
       
       {/* Секция залы */}
-      <Halls variant={comparedSections.halls} />
+      <Halls onBook={bookHall} variant={comparedSections.halls} />
       
       {/* Секция цены */}
-      <Prices variant={comparedSections.prices} />
+      <Prices onBook={bookPackage} />
       
       {/* Секция отзывы */}
       <Reviews variant={comparedSections.reviews} />
@@ -52,7 +66,7 @@ function App() {
       <Gallery variant={comparedSections.gallery} />
       
       {/* Секция бронирование */}
-      <Booking variant={comparedSections.booking} />
+      <Booking request={bookingRequest} variant={comparedSections.booking} />
       
       {/* Подвал */}
       <Footer variant={comparedSections.footer} />

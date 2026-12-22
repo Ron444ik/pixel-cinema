@@ -1,0 +1,357 @@
+.booking-panel .booking-mode {
+  display: flex;
+  gap: 5px;
+  padding: 5px;
+  border: 1px solid #ffffff1c;
+  border-radius: 14px;
+  background: #0f0f11;
+}
+.booking-panel .booking-mode button {
+  flex: 1;
+  gap: 10px;
+  background: transparent;
+  color: var(--text-gray);
+  border: 0;
+  font-size: var(--type-ui);
+  font-weight: 600;
+  height: 44px;
+}
+.booking-panel .booking-mode .isOn {
+  background: #ffda18;
+  color: var(--text-ink);
+  border-radius: 10px;
+}
+
+.booking-panel .session-fields {
+  display: flex;
+  gap: 14px;
+  position: relative;
+}
+.booking-panel .picker {
+  position: relative;
+  min-width: 0;
+}
+.booking-panel .session-fields .picker {
+  flex: 1;
+}
+.booking-panel .picker[data-open='true'] {
+  z-index: 3;
+}
+.booking-panel .picker-trigger {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 12px;
+  height: 50px;
+  padding: 0 16px;
+  font-size: var(--type-ui);
+  font-weight: 500;
+}
+.booking-panel .picker-trigger > svg:first-child {
+  color: var(--accent-yellow);
+}
+.booking-panel .picker-trigger > svg:last-child {
+  margin-left: auto;
+  width: 17px;
+  transition: transform 0.22s;
+}
+.booking-panel .picker-trigger[aria-expanded='true'] {
+  border-color: #ffda18;
+  background: #fed71609;
+}
+.booking-panel .picker-trigger[aria-expanded='true'] > svg:last-child {
+  transform: rotate(180deg);
+  color: var(--accent-yellow);
+}
+.booking-panel .picker-trigger strong {
+  margin-left: auto;
+  font-weight: 600;
+}
+.booking-panel .picker-trigger strong + svg:last-child {
+  margin-left: 0;
+}
+.booking-panel .picker-trigger small {
+  color: var(--text-gray);
+  font-size: var(--type-ui);
+}
+
+.booking-panel .picker-panel {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  transform-origin: top center;
+  padding: 12px;
+  max-height: calc(100dvh - 175px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: linear-gradient(142deg, #2a2a2e, #19191b);
+  border: 1px solid #ffffff30;
+  border-radius: 15px;
+  box-shadow: 0 14px 38px #000a;
+}
+.booking-panel .picker-panel button {
+  border: 0;
+  background: transparent;
+}
+.booking-panel .picker-panel button:focus-visible {
+  outline-offset: -2px;
+}
+.booking-panel .picker-panel button:disabled {
+  opacity: 0.38;
+}
+.booking-panel .picker-panel button[aria-pressed='true'] {
+  background: #ffda18;
+  color: var(--text-ink);
+  font-weight: 700;
+}
+.booking-panel #booking-package-choice {
+  padding: 7px;
+}
+.booking-panel .package-option {
+  display: grid;
+  grid-template-columns: 40px 1fr 80px 104px 28px;
+  gap: 12px;
+  width: 100%;
+  padding: 0 13px;
+  height: 50px;
+  border-radius: 10px;
+  font-size: var(--type-ui);
+  font-weight: 600;
+  text-align: left;
+}
+.booking-panel .package-option svg:first-child,
+.booking-panel #package-choice svg:first-child {
+  width: 36px;
+  height: 36px;
+}
+.booking-panel .package-option small {
+  color: var(--text-gray);
+  font-weight: 500;
+  font-size: var(--type-small);
+}
+.booking-panel .package-option strong {
+  text-align: right;
+  font-weight: 600;
+}
+.booking-panel .picker-panel .package-option[aria-pressed='true'] {
+  color: var(--accent-yellow);
+  background: #ffda1811;
+  box-shadow: inset 0 0 0 1px #ffda185c;
+}
+.booking-panel .package-option[aria-pressed='true'] small {
+  color: var(--accent-yellow);
+}
+.booking-panel .picker[data-open='false'] .picker-panel {
+  pointer-events: none;
+}
+.booking-panel .package-option svg:last-child {
+  justify-self: end;
+}
+
+.booking-panel .month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--type-ui);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.booking-panel .month span::first-letter {
+  text-transform: uppercase;
+}
+.booking-panel .month button {
+  width: 35px;
+  height: 35px;
+}
+.booking-panel .days,
+.booking-panel .time-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  place-items: center;
+}
+.booking-panel .time-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.booking-panel .days button,
+.booking-panel .days small,
+.booking-panel .time-grid button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 33px;
+  border-radius: 9px;
+  font-size: var(--type-small);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.booking-panel .time-grid button {
+  height: 44px;
+  background: #ffffff08;
+}
+.booking-panel .days small {
+  font-size: var(--type-caption);
+  color: var(--text-gray);
+  height: 22px;
+  font-weight: 500;
+}
+.booking-panel .days button[aria-current='date']:not([aria-pressed='true']) {
+  color: var(--accent-yellow);
+  box-shadow: inset 0 0 0 1px #ffda184d;
+}
+
+.booking-panel .sheet > :not(.picker, .session-fields) {
+  transition: opacity 0.22s;
+}
+.booking-panel .sheet[data-picker] > :is([role='group']:not(.booking-mode), .pair, .bottom, textarea),
+.booking-panel .sheet[data-picker='package-choice'] > .session-fields {
+  opacity: 0.36;
+}
+@media (hover: hover) {
+  .booking-panel .picker-trigger:hover {
+    border-color: #ffda1899;
+  }
+  .booking-panel .booking-mode button:not(.isOn):hover,
+  .booking-panel .picker-panel button:enabled:not([aria-pressed='true']):hover {
+    background: #ffffff0d;
+    color: var(--accent-yellow);
+  }
+}
+@media (min-width: 901px) {
+  .booking-panel .sheet {
+    min-height: 598px;
+    gap: 18px;
+  }
+  .booking-panel .bottom {
+    margin-top: auto;
+  }
+}
+@media (min-width: 901px) and (max-width: 1150px) {
+  .booking-panel .picker-trigger {
+    padding: 0 10px;
+    font-size: var(--type-small);
+    gap: 7px;
+  }
+  .booking-panel .session-fields .picker-panel {
+    min-width: 309px;
+  }
+  .booking-panel #booking-time {
+    left: auto;
+  }
+  .booking-panel .weekday {
+    display: none;
+  }
+  .booking-panel .package-option {
+    grid-template-columns: 34px 1fr 65px 77px 20px;
+    gap: 8px;
+    font-size: var(--type-small);
+    padding: 0 8px;
+  }
+}
+@media (max-width: 900px) {
+  .booking-panel .session-fields {
+    gap: 10px;
+  }
+  .booking-panel .session-fields .picker {
+    position: static;
+  }
+  .booking-panel .session-fields:has([data-open='true']) {
+    z-index: 4;
+  }
+  .booking-panel .booking-mode button {
+    font-size: var(--type-small);
+    gap: 6px;
+  }
+  .booking-panel .picker-trigger {
+    padding: 0 10px;
+    font-size: var(--type-small);
+    gap: 7px;
+    height: 46px;
+  }
+  .booking-panel .picker-trigger svg {
+    width: 16px;
+  }
+  .booking-panel .days button,
+  .booking-panel .month button {
+    height: 40px;
+  }
+}
+@media (max-width: 560px) {
+  .booking-panel .weekday {
+    display: none;
+  }
+  .booking-panel .booking-mode button {
+    font-size: var(--type-small);
+  }
+  .booking-panel .booking-mode svg {
+    width: 16px;
+  }
+  .booking-panel #package-choice small {
+    display: block;
+    font-size: var(--type-caption);
+    text-align: left;
+  }
+  .booking-panel #package-choice .duration-dot {
+    display: none;
+  }
+  .booking-panel #package-choice {
+    height: 56px;
+  }
+  .booking-panel .package-option {
+    grid-template-columns: 34px 1fr 70px 16px;
+    grid-template-rows: 1fr 1fr;
+    height: 58px;
+    gap: 0 7px;
+    padding: 4px 7px;
+    font-size: var(--type-small);
+  }
+  .booking-panel .package-option span {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+  }
+  .booking-panel .package-option small {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    font-size: var(--type-caption);
+  }
+  .booking-panel .package-option svg,
+  .booking-panel .package-option strong {
+    grid-row: 1 / 3;
+  }
+  .booking-panel .package-option svg:last-child {
+    width: 16px;
+  }
+  .booking-panel .session-fields .picker:first-child {
+    flex: 1.24;
+  }
+  .booking-panel .picker-trigger {
+    gap: 5px;
+  }
+}
+@media (max-width: 375px) {
+  .booking-panel .booking-mode svg,
+  .booking-panel #date > svg:first-child {
+    display: none;
+  }
+  .booking-panel .picker-trigger,
+  .booking-panel .package-option {
+    font-size: var(--type-small);
+  }
+  .booking-panel .picker-panel {
+    padding: 7px;
+  }
+  .booking-panel #booking-package-choice {
+    padding: 4px;
+  }
+  .booking-panel .package-option {
+    gap: 0 4px;
+    padding-inline: 3px;
+  }
+  .booking-panel .picker-panel .days button {
+    height: 36px;
+  }
+}

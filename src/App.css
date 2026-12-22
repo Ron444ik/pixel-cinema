@@ -5,10 +5,12 @@
   /* Цвета */
   --bg-primary: #0d0d0d;
   --bg-card: #1a1a1a;
-  --accent-yellow: #FFD700;
+  --accent-yellow: #ffda18;
   --accent-dark: #c9a800;
-  --text-white: #ffffff;
-  --text-gray: #aaaaaa;
+  --text-white: #f7f7f5;
+  --text-gray: #b5b5b8;
+  --text-muted: #909096;
+  --text-ink: #141414;
   --border-glow: rgba(255, 215, 0, 0.4);
   
   /* Свечение */
@@ -18,10 +20,57 @@
   /* Шрифты */
   --font-pixel: 'Press Start 2P', cursive;
   --font-text: 'Inter', sans-serif;
+  --type-heading: clamp(2.5rem, 5vw, 3.75rem);
+  --type-card: clamp(1.5rem, 2.7vw, 2rem);
+  --type-subtitle: 1.5rem;
+  --type-body: 1.125rem;
+  --type-ui: 1rem;
+  --type-small: .875rem;
+  --type-caption: .75rem;
   
   /* Отступы */
   --section-padding: 80px 0;
   --container-width: 1200px;
+  --page-gutter: 20px;
+  --section-space: 72px;
+  --heading-gap: 40px;
+  --intro-gap: 24px;
+}
+
+section h2 {
+  color: var(--accent-yellow);
+  font: 700 var(--type-heading)/1.06 var(--font-text);
+  letter-spacing: -.05em;
+}
+
+@media (max-width: 960px) {
+  :root {
+    --type-heading: clamp(2.25rem, 5vw, 3rem);
+    --type-card: 1.5rem;
+    --type-subtitle: 1.25rem;
+    --type-body: 1rem;
+    --section-space: 48px;
+    --heading-gap: 24px;
+    --intro-gap: 16px;
+  }
+}
+
+@media (max-width: 900px) {
+  :root { --container-width: 740px; }
+}
+
+@media (max-width: 740px) {
+  :root { --container-width: 600px; }
+}
+
+@media (max-width: 400px) {
+  :root {
+    --type-heading: clamp(1.75rem, 9vw, 2.25rem);
+  }
+}
+
+@media (max-width: 375px) {
+  :root { --page-gutter: 16px; }
 }
 
 /* ===================================
@@ -76,7 +125,7 @@ select {
 .container {
   max-width: var(--container-width);
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 var(--page-gutter);
 }
 
 /* ===================================

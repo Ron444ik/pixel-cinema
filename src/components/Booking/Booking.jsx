@@ -1,13 +1,81 @@
-import { useState } from 'react'
+import { hallsData } from '../../data/halls'
+import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { motion } from 'framer-motion'
 import { FaPhone, FaTelegramPlane, FaClock, FaMapMarkerAlt } from 'react-icons/fa'
 import { siteInfo } from '../../data/siteInfo'
 import { isValidRussianPhone } from '../../utils/phone'
 import './Booking.css'
+import TicketBooking from './TicketBooking'
+import ContactSection from './ContactSection'
 
-const Booking = ({ variant = 'classic' }) => {
-  const isPolished = variant === 'polished'
+function Contacts() {
+  return (
+    <div className="booking__contacts" id="contacts" data-aos="fade-left">
+      <h3 className="booking__contacts-title">Контактная информация</h3>
+
+      <div className="booking__contacts-list">
+        {/* Адрес */}
+        <div className="booking__contact-item">
+          <FaMapMarkerAlt className="booking__contact-icon" />
+          <div>
+            <p className="booking__contact-label">Адрес:</p>
+            <p className="booking__contact-value">{siteInfo.address}</p>
+          </div>
+        </div>
+
+        {/* Телефон */}
+        <div className="booking__contact-item">
+          <FaPhone className="booking__contact-icon" />
+          <div>
+            <p className="booking__contact-label">Телефон:</p>
+            <span className="booking__contact-value">{siteInfo.phone}</span>
+          </div>
+        </div>
+
+        {/* Telegram */}
+        <div className="booking__contact-item">
+          <FaTelegramPlane className="booking__contact-icon" />
+          <div>
+            <p className="booking__contact-label">Telegram:</p>
+            <span className="booking__contact-value">{siteInfo.telegram} · демо-ссылка</span>
+          </div>
+        </div>
+
+        {/* Часы работы */}
+        <div className="booking__contact-item">
+          <FaClock className="booking__contact-icon" />
+          <div>
+            <p className="booking__contact-label">Часы работы:</p>
+            <p className="booking__contact-value">09:00-06:00 без выходных</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function LocationMap() {
+  return (
+    <div className="booking__bottom" data-aos="fade-up" data-aos-delay="200">
+      <h3 className="booking__map-title">📍 Ярославль · демо-локация</h3>
+      <div className="booking__map">
+        <iframe
+          src="https://yandex.ru/map-widget/v1/?ll=39.8735%2C57.6299&z=13&lang=ru_RU"
+          width="100%"
+          height="100%"
+          frameBorder="0"
+          allowFullScreen={true}
+          title="Демонстрационная карта Ярославля"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  )
+}
+
+const ClassicBooking = ({ request }) => {
+  const [selectedPackage, setSelectedPackage] = useState(null)
   // Состояние для отображения успешной отправки
   const [isSubmitted, setIsSubmitted] = useState(false)
 
@@ -17,6 +85,7 @@ const Booking = ({ variant = 'classic' }) => {
   // React Hook Form
   const {
     register,
+    setValue,
     handleSubmit,
     reset,
     formState: { errors },
@@ -32,6 +101,13 @@ const Booking = ({ variant = 'classic' }) => {
     },
   })
 
+  useEffect(() => {
+    if (!request) return
+    setSelectedPackage(request.package ?? null)
+    setValue('hall', request.value, { shouldValidate: Boolean(request.value) })
+    if (request.package) setValue('hours', String(request.package.hours), { shouldValidate: true })
+  }, [request, setValue])
+
   // Получаем текущую дату для ограничения date picker
   const today = new Date().toISOString().split('T')[0]
 
@@ -45,6 +121,7 @@ const Booking = ({ variant = 'classic' }) => {
     setIsLoading(false)
     setIsSubmitted(true)
     reset()
+    setSelectedPackage(null)
 
     // Скрываем сообщение об успехе через 5 секунд
     setTimeout(() => {
@@ -53,13 +130,11 @@ const Booking = ({ variant = 'classic' }) => {
   }
 
   return (
-    <section className={`booking${isPolished ? ' booking--polished' : ''}`} id="booking" data-aos="fade-up">
+    <section className="booking" id="booking" data-aos="fade-up">
       <div className="container">
         {/* Заголовок секции */}
         <h2 className="section-title">ЗАБРОНИРОВАТЬ ЗАЛ</h2>
-        <p className="booking__demo-note">
-          Демо-форма — введённые данные никуда не отправляются.
-        </p>
+        <p className="booking__demo-note">Демо-форма — введённые данные никуда не отправляются.</p>
 
         {/* Сообщение об успешной отправке */}
         {isSubmitted && (
@@ -76,11 +151,17 @@ const Booking = ({ variant = 'classic' }) => {
         {/* Верхний блок — форма слева, контакты справа */}
         <div className="booking__top">
           {/* Левая часть — форма бронирования */}
-          <motion.form
-            className="booking__form"
-            onSubmit={handleSubmit(onSubmit)}
-            data-aos="fade-right"
-          >
+          <motion.form className="booking__form" onSubmit={handleSubmit(onSubmit)} data-aos="fade-right">
+            {selectedPackage && (
+              <div className="booking__package">
+                <strong>
+                  {selectedPackage.name} · {selectedPackage.price.toLocaleString('ru-RU')} ₽
+                </strong>
+                <button type="button" onClick={() => setSelectedPackage(null)}>
+                  Убрать пакет
+                </button>
+              </div>
+            )}
             {/* 1 ряд: Имя + Телефон + Зал */}
             <div className="form-row form-row--3">
               {/* Имя */}
@@ -101,9 +182,7 @@ const Booking = ({ variant = 'classic' }) => {
                     },
                   })}
                 />
-                {errors.name && (
-                  <p className="form-error">{errors.name.message}</p>
-                )}
+                {errors.name && <p className="form-error">{errors.name.message}</p>}
               </div>
 
               {/* Телефон */}
@@ -118,13 +197,10 @@ const Booking = ({ variant = 'classic' }) => {
                   placeholder="+7 (999) 123-45-67"
                   {...register('phone', {
                     required: 'Телефон обязателен',
-                    validate: (value) =>
-                      isValidRussianPhone(value) || 'Формат: +7 (999) 123-45-67',
+                    validate: (value) => isValidRussianPhone(value) || 'Формат: +7 (999) 123-45-67',
                   })}
                 />
-                {errors.phone && (
-                  <p className="form-error">{errors.phone.message}</p>
-                )}
+                {errors.phone && <p className="form-error">{errors.phone.message}</p>}
               </div>
 
               {/* Выбор зала */}
@@ -140,13 +216,15 @@ const Booking = ({ variant = 'classic' }) => {
                   })}
                 >
                   <option value="">-- Выберите --</option>
-                  <option value="standard">Для двоих</option>
-                  <option value="comfort">Средний</option>
-                  <option value="vip">Большой</option>
+                  {hallsData
+                    .filter((hall) => !selectedPackage || selectedPackage.halls.includes(hall.bookingValue))
+                    .map((hall) => (
+                      <option key={hall.id} value={hall.bookingValue}>
+                        {hall.name}
+                      </option>
+                    ))}
                 </select>
-                {errors.hall && (
-                  <p className="form-error">{errors.hall.message}</p>
-                )}
+                {errors.hall && <p className="form-error">{errors.hall.message}</p>}
               </div>
             </div>
 
@@ -166,9 +244,7 @@ const Booking = ({ variant = 'classic' }) => {
                     required: 'Выберите дату',
                   })}
                 />
-                {errors.date && (
-                  <p className="form-error">{errors.date.message}</p>
-                )}
+                {errors.date && <p className="form-error">{errors.date.message}</p>}
               </div>
 
               {/* Время начала */}
@@ -201,9 +277,7 @@ const Booking = ({ variant = 'classic' }) => {
                   <option value="23:00">23:00</option>
                   <option value="00:00">00:00</option>
                 </select>
-                {errors.time && (
-                  <p className="form-error">{errors.time.message}</p>
-                )}
+                {errors.time && <p className="form-error">{errors.time.message}</p>}
               </div>
 
               {/* Количество часов */}
@@ -213,6 +287,7 @@ const Booking = ({ variant = 'classic' }) => {
                 </label>
                 <select
                   id="hours"
+                  disabled={Boolean(selectedPackage)}
                   className={`form-select ${errors.hours ? 'form-select--error' : ''}`}
                   {...register('hours', {
                     required: 'Выберите кол-во часов',
@@ -224,10 +299,9 @@ const Booking = ({ variant = 'classic' }) => {
                   <option value="3">3 часа</option>
                   <option value="4">4 часа</option>
                   <option value="5">5 часов</option>
+                  <option value="6">6 часов</option>
                 </select>
-                {errors.hours && (
-                  <p className="form-error">{errors.hours.message}</p>
-                )}
+                {errors.hours && <p className="form-error">{errors.hours.message}</p>}
               </div>
             </div>
 
@@ -246,11 +320,7 @@ const Booking = ({ variant = 'classic' }) => {
             </div>
 
             {/* Кнопка отправки */}
-            <button
-              type="submit"
-              className="booking__submit-btn glow-btn"
-              disabled={isLoading}
-            >
+            <button type="submit" className="booking__submit-btn glow-btn" disabled={isLoading}>
               {isLoading ? (
                 <span className="booking__loading">
                   <span className="booking__spinner"></span>
@@ -262,78 +332,21 @@ const Booking = ({ variant = 'classic' }) => {
             </button>
           </motion.form>
 
-          {/* Правая часть — контактная информация */}
-          <div className="booking__contacts" data-aos="fade-left">
-            <h3 className="booking__contacts-title">Контактная информация</h3>
-
-            <div className="booking__contacts-list">
-              {/* Адрес */}
-              <div className="booking__contact-item">
-                <FaMapMarkerAlt className="booking__contact-icon" />
-                <div>
-                  <p className="booking__contact-label">Адрес:</p>
-                  <p className="booking__contact-value">
-                    {siteInfo.address}
-                  </p>
-                </div>
-              </div>
-
-              {/* Телефон */}
-              <div className="booking__contact-item">
-                <FaPhone className="booking__contact-icon" />
-                <div>
-                  <p className="booking__contact-label">Телефон:</p>
-                  <span className="booking__contact-value">
-                    {siteInfo.phone}
-                  </span>
-                </div>
-              </div>
-
-              {/* Telegram */}
-              <div className="booking__contact-item">
-                <FaTelegramPlane className="booking__contact-icon" />
-                <div>
-                  <p className="booking__contact-label">Telegram:</p>
-                  <span className="booking__contact-value">
-                    {siteInfo.telegram} · демо-ссылка
-                  </span>
-                </div>
-              </div>
-
-              {/* Часы работы */}
-              <div className="booking__contact-item">
-                <FaClock className="booking__contact-icon" />
-                <div>
-                  <p className="booking__contact-label">Часы работы:</p>
-                  <p className="booking__contact-value">
-                    09:00-06:00 без выходных
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+          <Contacts />
         </div>
-
-        {/* Нижний блок — карта на всю ширину */}
-        <div className="booking__bottom" data-aos="fade-up" data-aos-delay="200">
-          <h3 className="booking__map-title">
-            {isPolished ? 'Ярославль · демо-локация' : '📍 Ярославль · демо-локация'}
-          </h3>
-          <div className="booking__map">
-            <iframe
-              src="https://yandex.ru/map-widget/v1/?ll=39.8735%2C57.6299&z=13&lang=ru_RU"
-              width="100%"
-              height="100%"
-              frameBorder="0"
-              allowFullScreen={true}
-              title="Демонстрационная карта Ярославля"
-              loading="lazy"
-            />
-          </div>
-        </div>
+        <LocationMap />
       </div>
     </section>
   )
 }
 
-export default Booking
+export default function Booking({ request, variant }) {
+  if (variant !== 'polished') return <ClassicBooking request={request} />
+
+  return (
+    <>
+      <TicketBooking request={request} />
+      <ContactSection />
+    </>
+  )
+}

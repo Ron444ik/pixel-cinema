@@ -1,0 +1,42 @@
+.film {
+  --frame: min(388px, 84vw);
+  --hole: 12px;
+  overflow: clip;
+}
+
+.film .film__header { margin-bottom: var(--heading-gap); }
+
+.film__viewport:focus-visible { outline: 2px solid var(--accent-yellow); outline-offset: -2px; }
+.film__viewport {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  background: #070709;
+  border-block: 1px solid #ffffff22;
+  box-shadow: 0 15px 60px #0008;
+  mask-image: linear-gradient(90deg, transparent, black 9%, black 91%, transparent);
+}
+.film__viewport:active { cursor: grabbing; }
+.film__track {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  margin-left: calc(50% - var(--frame) / 2);
+  padding: calc(var(--hole) * 2.75) 0;
+}
+.film__track::before, .film__track::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: var(--hole);
+  background: linear-gradient(to right, #464344 50%, transparent 50%) repeat-x;
+  background-size: calc((var(--frame) + 12px) / 13) 100%;
+}
+.film__track::before { top: calc(var(--hole) * .85); }
+.film__track::after { bottom: calc(var(--hole) * .85); }
+
+@media (max-width: 760px) {
+  .film { --hole: 9px; }
+  .film__viewport { mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent); }
+}

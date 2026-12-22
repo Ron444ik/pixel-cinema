@@ -1,19 +1,52 @@
 import { useState, useEffect } from 'react'
 import { FaTelegramPlane, FaVk } from 'react-icons/fa'
-import { FiMenu, FiX } from 'react-icons/fi'
+import { FiArrowUp, FiMenu, FiX } from 'react-icons/fi'
 import MusicPlayer from '../MusicPlayer/MusicPlayer'
 import { siteInfo } from '../../data/siteInfo'
+import { scrollToSection } from '../../utils/scrollToSection'
 import './Navbar.css'
+
+const links = [
+  ['about', 'О нас'],
+  ['halls', 'Залы'],
+  ['prices', 'Цены'],
+  ['reviews', 'Отзывы'],
+  ['contacts', 'Контакты'],
+]
+
+function highlightItem(event) {
+  const button = event.currentTarget
+  const menu = button.closest('ul')
+  menu.style.setProperty('--line-x', button.offsetLeft + 'px')
+  menu.style.setProperty('--line-width', button.offsetWidth + 'px')
+}
+
+function BackToTop({ mobile = false }) {
+  function goUp() {
+    document.querySelector('.navbar__logo')?.focus({ preventScroll: true })
+    scrollToSection('cinematic-hero')
+  }
+
+  return (
+    <button type="button" className={mobile ? 'back-to-top back-to-top--mobile' : 'back-to-top'}
+      aria-label="Наверх" onClick={goUp}>
+      <FiArrowUp aria-hidden="true" />
+    </button>
+  )
+}
 
 const Navbar = ({ variant = 'classic' }) => {
   const [isScrolled, setIsScrolled] = useState(false)
+  const [showTop, setShowTop] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50)
+      setShowTop(window.scrollY > 160)
     }
-    window.addEventListener('scroll', handleScroll)
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
@@ -23,32 +56,51 @@ const Navbar = ({ variant = 'classic' }) => {
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
 
+    const close = () => setIsMenuOpen(false)
+    const onKey = event => {
+      if (event.key === 'Escape') {
+        close()
+        document.querySelector('.navbar__burger')?.focus()
+      }
+    }
+    const desktop = window.matchMedia('(min-width: 961px)')
+    desktop.addEventListener('change', close)
+    document.addEventListener('keydown', onKey)
     return () => {
+      desktop.removeEventListener('change', close)
+      document.removeEventListener('keydown', onKey)
       document.body.style.overflow = previousOverflow
     }
   }, [isMenuOpen])
 
-  const scrollToSection = (sectionId) => {
-    const section = document.getElementById(sectionId)
-    if (section) section.scrollIntoView({ behavior: 'smooth' })
+  const navigate = id => {
     setIsMenuOpen(false)
+    scrollToSection(id)
   }
+
+  const renderLinks = mobile => links.map(([id, label]) => (
+    <li key={id}>
+      <button
+        type="button"
+        className={mobile ? 'navbar__mobile-menu-item' : 'navbar__menu-item'}
+        onClick={() => navigate(id)}
+        onFocus={mobile ? undefined : highlightItem}
+        onMouseEnter={mobile ? undefined : highlightItem}
+      >
+        {label}
+      </button>
+    </li>
+  ))
 
   return (
     <>
       <nav className={`navbar ${variant === 'cinematic' ? 'navbar--cinematic' : ''} ${isScrolled ? 'navbar--scrolled' : ''} ${isMenuOpen ? 'navbar--menu-open' : ''}`}>
         <div className="navbar__container">
-          <div className="navbar__logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+          <button type="button" className="navbar__logo" onClick={() => navigate('cinematic-hero')}>
             PIXEL
-          </div>
+          </button>
 
-          <ul className="navbar__menu">
-            <li className="navbar__menu-item" onClick={() => scrollToSection('about')}>О нас</li>
-            <li className="navbar__menu-item" onClick={() => scrollToSection('halls')}>Залы</li>
-            <li className="navbar__menu-item" onClick={() => scrollToSection('prices')}>Цены</li>
-            <li className="navbar__menu-item" onClick={() => scrollToSection('reviews')}>Отзывы</li>
-            <li className="navbar__menu-item" onClick={() => scrollToSection('booking')}>Контакты</li>
-          </ul>
+          <ul className="navbar__menu">{renderLinks(false)}</ul>
 
           {variant === 'cinematic' ? (
             <div className="navbar__contacts navbar__contacts--cinematic">
@@ -59,7 +111,7 @@ const Navbar = ({ variant = 'classic' }) => {
               <button
                 type="button"
                 className="navbar__booking-btn"
-                onClick={() => scrollToSection('booking')}
+                onClick={() => navigate('booking')}
               >
                 Бронирование
               </button>
@@ -75,6 +127,7 @@ const Navbar = ({ variant = 'classic' }) => {
             </div>
           )}
 
+          {showTop && !isMenuOpen && <BackToTop mobile />}
           <button
             className="navbar__burger"
             onClick={() => { setIsMenuOpen(prev => !prev) }}
@@ -87,6 +140,7 @@ const Navbar = ({ variant = 'classic' }) => {
           </button>
         </div>
       </nav>
+      {showTop && !isMenuOpen && <BackToTop />}
 
       {/* Мобильное меню — ВЫНЕСЕНО ЗА ПРЕДЕЛЫ nav */}
       <div
@@ -94,13 +148,7 @@ const Navbar = ({ variant = 'classic' }) => {
         className={`navbar__mobile-menu${variant === 'cinematic' ? ' navbar__mobile-menu--cinematic' : ''}${isMenuOpen ? ' active' : ''}`}
         aria-hidden={!isMenuOpen}
       >
-        <ul className="navbar__mobile-menu-list">
-          <li className="navbar__mobile-menu-item" onClick={() => scrollToSection('about')}>О нас</li>
-          <li className="navbar__mobile-menu-item" onClick={() => scrollToSection('halls')}>Залы</li>
-          <li className="navbar__mobile-menu-item" onClick={() => scrollToSection('prices')}>Цены</li>
-          <li className="navbar__mobile-menu-item" onClick={() => scrollToSection('reviews')}>Отзывы</li>
-          <li className="navbar__mobile-menu-item" onClick={() => scrollToSection('booking')}>Контакты</li>
-        </ul>
+        <ul className="navbar__mobile-menu-list">{renderLinks(true)}</ul>
         <div className="navbar__mobile-contacts">
           <span className="navbar__phone">{siteInfo.phone}</span>
           {variant === 'cinematic' ? (
@@ -111,7 +159,7 @@ const Navbar = ({ variant = 'classic' }) => {
               <button
                 type="button"
                 className="navbar__booking-btn"
-                onClick={() => scrollToSection('booking')}
+                onClick={() => navigate('booking')}
               >
                 Бронирование
               </button>

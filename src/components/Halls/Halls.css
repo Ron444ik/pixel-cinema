@@ -1,451 +1,467 @@
-/* ===================================
-   HALLS — ОСНОВНЫЕ СТИЛИ
-   =================================== */
 .halls {
-  padding: var(--section-padding);
-  background: var(--bg-primary);
-  position: relative;
-}
-
-/* ===================================
-   ДЕСКТОП — СЕТКА 3 КОЛОНКИ
-   =================================== */
-.halls__grid--desktop {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-/* ===================================
-   КАРТОЧКА ЗАЛА
-   =================================== */
-.hall-card {
-  border-radius: 10px;
-  overflow: hidden;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Hover эффект жёлтое неоновое свечение */
-.hall-card:hover {
-  border-color: var(--accent-yellow);
-  box-shadow: var(--glow-yellow-strong);
-}
-
-/* ===================================
-   ИЗОБРАЖЕНИЕ ЗАЛА — КВАДРАТНОЕ
-   =================================== */
-.hall-card__image-wrapper {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1; /* Квадратное изображение */
-  overflow: hidden;
-}
-
-.hall-card__image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.hall-card:hover .hall-card__image {
-  transform: scale(1.1);
-}
-
-/* Бейдж с названием зала */
-.hall-card__badge {
-  position: absolute;
-  top: 15px;
-  left: 15px;
-  background: var(--accent-yellow);
-  color: var(--bg-primary);
-  font-family: var(--font-pixel);
-  font-size: 0.55rem;
-  padding: 8px 12px;
-  border-radius: 5px;
-  box-shadow: var(--glow-yellow);
-  z-index: 2;
-}
-
-/* ===================================
-   ИНФОРМАЦИЯ О ЗАЛЕ
-   =================================== */
-.hall-card__info {
-  padding: 20px 15px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.hall-card__row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 6px 0;
-  border-bottom: 1px solid rgba(255, 215, 0, 0.1);
-}
-
-.hall-card__label {
-  font-size: 0.85rem;
-  color: var(--text-gray);
-}
-
-.hall-card__value {
-  font-size: 0.85rem;
-  font-weight: 600;
+  padding: var(--section-space) 0;
+  scroll-margin-top: 40px;
+  background: radial-gradient(ellipse 48% 55% at 50% 50%, #281e0e88, transparent), #0d0d0f;
   color: var(--text-white);
 }
 
-/* ===================================
-   ТЕГИ ВОЗМОЖНОСТЕЙ
-   =================================== */
-.hall-card__features {
+.halls__heading {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 3px 0;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--heading-gap);
 }
 
-.hall-card__feature {
-  display: inline-block;
-  padding: 5px 10px;
-  background: rgba(255, 215, 0, 0.1);
-  border: 1px solid var(--border-glow);
-  border-radius: 20px;
-  font-size: 0.7rem;
-  color: var(--accent-yellow);
-  transition: all 0.3s ease;
-}
+.halls__controls, .halls__dots { display: none; }
 
-.hall-card__feature:hover {
-  background: rgba(255, 215, 0, 0.2);
-  box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
-}
-
-/* ===================================
-   ЦЕНА
-   =================================== */
-.hall-card__price-row {
-  display: flex;
-  justify-content: center;
-  margin-top: 5px;
-}
-
-.hall-card__price {
-  font-family: var(--font-pixel);
-  font-size: 0.7rem;
-  color: var(--accent-yellow);
-  text-shadow: var(--glow-yellow);
-  padding: 8px 12px;
-  background: rgba(255, 215, 0, 0.05);
-  border: 1px solid var(--border-glow);
-  border-radius: 5px;
-}
-
-/* ===================================
-   КНОПКА БРОНИРОВАНИЯ
-   =================================== */
-.hall-card__btn {
-  width: 100%;
-  padding: 12px;
-  font-size: 0.85rem;
-  margin-top: 3px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  transition: all 0.3s ease;
-}
-
-.hall-card__btn:hover {
-  box-shadow: var(--glow-yellow-strong);
-  transform: translateY(-2px);
-}
-
-/* ===================================
-   МОБИЛЬНАЯ ВЕРСИЯ — SWIPER
-   =================================== */
-.halls__swiper--mobile {
-  display: none !important;
-  padding: 30px 0 60px;
-}
-
-/* ===================================
-   SWIPER NAVIGATION & PAGINATION
-   =================================== */
-.halls__swiper--mobile .swiper-pagination {
-  bottom: 10px;
-}
-
-.halls__swiper--mobile .swiper-pagination-bullet {
-  background: var(--text-gray);
-  opacity: 0.5;
-  width: 10px;
-  height: 10px;
-  transition: all 0.3s ease;
-}
-
-.halls__swiper--mobile .swiper-pagination-bullet-active {
-  background: var(--accent-yellow);
-  opacity: 1;
-  box-shadow: 0 0 10px var(--accent-yellow);
-}
-
-.halls__swiper--mobile .swiper-button-next,
-.halls__swiper--mobile .swiper-button-prev {
-  color: var(--accent-yellow);
-  transition: all 0.3s ease;
-}
-
-.halls__swiper--mobile .swiper-button-next:hover,
-.halls__swiper--mobile .swiper-button-prev:hover {
-  text-shadow: var(--glow-yellow);
-  transform: scale(1.2);
-}
-
-/* ===================================
-   MEDIA QUERIES — АДАПТИВНОСТЬ
-   =================================== */
-/* Ноутбук — карточки квадратные, все 3 видны */
-@media (max-width: 1200px) {
-  .halls__grid--desktop {
-    gap: 15px;
-  }
-}
-
-/* Планшет — переключение на мобильную версию */
-@media (max-width: 900px) {
-  .halls__grid--desktop {
-    display: none !important;
-  }
-
-  .halls__swiper--mobile {
-    display: block !important;
-  }
-
-  .halls__swiper--mobile .swiper-button-next,
-  .halls__swiper--mobile .swiper-button-prev {
-    display: none;
-  }
-}
-
-/* Мобильные устройства */
-@media (max-width: 480px) {
-  .hall-card__badge {
-    font-size: 0.5rem;
-    padding: 6px 10px;
-  }
-
-  .hall-card__price {
-    font-size: 0.6rem;
-  }
-
-  .hall-card__btn {
-    padding: 10px;
-    font-size: 0.75rem;
-  }
-}
-
-/* ===================================
-   ОБНОВЛЁННАЯ ВЕРСИЯ — ПРЕЖНЯЯ СТРУКТУРА
-   =================================== */
-.halls--polished {
-  padding: 96px 0 108px;
-  background:
-    radial-gradient(circle at 50% 12%, rgba(255, 215, 0, 0.04), transparent 34%),
-    #0c0c0d;
-}
-
-.halls--polished .section-title {
-  margin-bottom: 42px;
-  color: #f7f7f5;
-  font-family: var(--font-text);
-  font-size: clamp(2.55rem, 4.8vw, 4rem);
-  font-weight: 780;
-  line-height: 1;
-  letter-spacing: -0.055em;
-}
-
-.halls--polished .section-title::after {
-  width: 42px;
-  height: 3px;
-  margin-top: 18px;
-  border-radius: 999px;
-  box-shadow: none;
-}
-
-.halls--polished .halls__grid--desktop {
+.halls__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
-.halls--polished .hall-card {
-  padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 18px;
-  background: #19191a;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.18);
+.hall-ticket {
+  --gutter: clamp(15px, 1.6vw, 22px);
+  --radius: 18px;
+  --edge: #ffffff21;
+  --accent: var(--text-white);
+  --stub: #252528;
+  --ink: var(--text-white);
+  --button-bg: #ffffff08;
+  --button-ink: var(--text-white);
+  --seam: #ffffff38;
+  display: flex;
+  min-width: 0;
+  perspective: 1100px;
+  container-type: inline-size;
 }
 
-.halls--polished .hall-card:hover {
-  border-color: rgba(255, 215, 0, 0.36);
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.24);
+.hall-card {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  filter: drop-shadow(0 12px 15px #0004);
+  transition: transform .35s ease, filter .35s ease;
 }
 
-.halls--polished .hall-card__image-wrapper {
-  aspect-ratio: 4 / 3;
+/* Two matching cutouts keep the perforation transparent over the section background. */
+.hall-card__body,
+.hall-card__stub {
+  --cutout: 100%;
+  mask:
+    radial-gradient(circle at 0 var(--cutout), transparent 10px, black 11px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% var(--cutout), transparent 10px, black 11px) right / 51% 100% no-repeat;
 }
 
-.halls--polished .hall-card:hover .hall-card__image {
-  transform: scale(1.035);
-}
-
-.halls--polished .hall-card__badge {
-  top: 16px;
-  left: 16px;
-  padding: 9px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 10px;
-  background: rgba(10, 10, 11, 0.76);
-  color: #fff;
-  font-family: var(--font-text);
-  font-size: 0.75rem;
-  font-weight: 750;
-  letter-spacing: 0.01em;
-  box-shadow: none;
-  backdrop-filter: blur(12px);
-}
-
-.halls--polished .hall-card__info {
+.hall-card__body {
   flex: 1;
-  padding: 22px;
-  gap: 11px;
+  background: linear-gradient(120deg, #242426, #19191b);
+  border-radius: var(--radius) var(--radius) 0 0;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-bottom: 0;
+  transition: border-color .3s;
 }
 
-.halls--polished .hall-card__row {
-  min-height: 34px;
-  padding: 5px 0 9px;
-  border-bottom-color: rgba(255, 255, 255, 0.075);
+.hall-card__cover {
+  position: relative;
+  height: clamp(235px, 21vw, 288px);
+  display: flex;
+  align-items: end;
+  padding: 0 var(--gutter) 18px;
 }
 
-.halls--polished .hall-card__label {
-  display: inline-flex;
+.hall-card__zoom {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #141416;
+  cursor: zoom-in;
+  color: var(--accent);
+}
+
+.hall-card__zoom img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  transition: transform .8s cubic-bezier(.22,.7,.25,1);
+}
+
+.hall-card__zoom::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#04040488, transparent 33%, transparent 48%, #0c0c10ef);
+}
+
+.hall-card__brand, .hall-card__cover h3 {
+  position: relative;
+  pointer-events: none;
+  text-shadow: 0 2px 10px #0008;
+}
+
+.hall-card__brand {
+  position: absolute;
+  top: 29px;
+  left: var(--gutter);
+  color: var(--accent);
+  font: 14px var(--font-pixel);
+  transition: color .25s;
+}
+
+.hall-card__cover h3 {
+  font-size: var(--type-card);
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1.14;
+}
+
+.hall-card__zoom span, .halls__controls button, .hall-photo__close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #fff5;
+  border-radius: 50%;
+  background: #1119;
+  backdrop-filter: blur(10px);
+  font-size: 19px;
+  color: inherit;
+  transition: color .25s, border-color .25s, transform .25s;
+}
+
+.hall-card__zoom span {
+  position: absolute;
+  z-index: 1;
+  right: 14px;
+  top: 14px;
+}
+
+.hall-card__info { padding: 16px var(--gutter) 23px; }
+
+.hall-card__info dl > div {
+  display: flex;
   align-items: center;
-  gap: 8px;
-  color: rgba(255, 255, 255, 0.55);
-  font-size: 0.78rem;
-}
-
-.halls--polished .hall-card__label svg {
-  flex: 0 0 auto;
-  color: var(--accent-yellow);
-  font-size: 0.86rem;
-}
-
-.halls--polished .hall-card__value {
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 0.8rem;
-}
-
-.halls--polished .hall-card__features {
-  min-height: 54px;
-  align-content: flex-start;
+  justify-content: space-between;
   gap: 6px;
-  margin: 5px 0 2px;
+  min-height: 34px;
+  font-size: var(--type-small);
 }
 
-.halls--polished .hall-card__feature {
-  padding: 6px 9px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.045);
-  color: rgba(255, 255, 255, 0.66);
-  font-size: 0.68rem;
+.hall-card__info dt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-gray);
 }
 
-.halls--polished .hall-card__feature:hover {
-  border-color: rgba(255, 215, 0, 0.28);
-  background: rgba(255, 215, 0, 0.08);
-  color: var(--accent-yellow);
-  box-shadow: none;
+.hall-card__info dt svg { color: var(--accent-yellow); font-size: 16px; }
+.hall-card__info dd { text-align: right; font-weight: 600; }
+
+.hall-card__features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 13px;
 }
 
-.halls--polished .hall-card__price-row {
-  justify-content: flex-start;
-  margin-top: auto;
-  padding-top: 7px;
+.hall-card__features li {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 4px;
+  background: #ffffff08;
+  border: 1px solid #ffffff1a;
+  border-radius: 8px;
+  font-size: var(--type-caption);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--text-white);
+  white-space: nowrap;
 }
 
-.halls--polished .hall-card__price {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #fff;
-  font-family: var(--font-text);
-  font-size: 1.18rem;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  text-shadow: none;
+.hall-card__features svg {
+  width: 17px;
+  height: 17px;
+  filter: drop-shadow(0 1px 1px black);
 }
 
-.halls--polished .hall-card__btn {
-  min-height: 48px;
-  margin-top: 7px;
-  padding: 13px 16px;
-  border: 1px solid var(--accent-yellow);
+.hall-card__stub {
+  --cutout: 0%;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 21px var(--gutter) 22px;
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: var(--stub);
+  color: var(--ink);
+  transition: background-color .3s, color .25s;
+}
+
+.hall-card__stub::before {
+  content: '';
+  position: absolute;
+  inset: 0 16px auto;
+  border-top: 2px dashed var(--seam);
+}
+
+.hall-card__stub::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent 28%, #fff9b690 48%, transparent 68%);
+  transform: translateX(-105%);
+}
+
+.hall-card__price {
+  font-size: var(--type-subtitle);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+
+.hall-card__price small {
+  font-size: var(--type-caption);
+  font-weight: 500;
+  letter-spacing: 0;
+  opacity: .8;
+}
+
+.hall-card__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 14px;
   border-radius: 12px;
-  font-size: 0.78rem;
-  font-weight: 800;
-  box-shadow: none;
+  color: var(--button-ink);
+  background: var(--button-bg);
+  border: 1px solid #ffffff38;
+  font-size: var(--type-small);
+  font-weight: 700;
+  box-shadow: inset 0 1px #fff1;
+  transition: background-color .25s, transform .2s, box-shadow .25s;
 }
 
-.halls--polished .hall-card__btn:hover {
-  background: #ffe247;
-  box-shadow: 0 12px 28px rgba(255, 215, 0, 0.14);
+.hall-card__btn svg { font-size: 18px; transition: transform .25s; }
+.hall-card__btn:active, .halls__controls button:active { transform: scale(.96); }
+
+.halls button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
-.halls--polished .halls__swiper--mobile .swiper-pagination-bullet-active {
-  box-shadow: none;
+.halls .hall-card__zoom:focus-visible { outline-offset: -5px; }
+.halls .hall-card__btn:focus-visible { outline-color: #171512; }
+
+.hall-ticket:has(:focus-visible) {
+  --edge: #ffce3eb3;
+  --accent: var(--accent-yellow);
+  --stub: #ffda15;
+  --ink: var(--text-ink);
+  --button-bg: #151413;
+  --button-ink: var(--text-white);
+  --seam: #2a200a88;
 }
 
-@media (max-width: 900px) {
-  .halls--polished {
-    padding: 82px 0 90px;
+@media (hover: hover) and (pointer: fine) {
+  .hall-ticket:hover {
+    --edge: #ffce3eb3;
+    --accent: var(--accent-yellow);
+    --stub: #ffda15;
+    --ink: var(--text-ink);
+    --button-bg: #151413;
+    --button-ink: var(--text-white);
+    --seam: #2a200a88;
   }
 
-  .halls--polished .halls__swiper--mobile {
-    padding-top: 6px;
+  .hall-card::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 11px;
+    border-radius: var(--radius);
+    background: radial-gradient(240px circle at var(--light-x, 50%) var(--light-y, 50%), #ffcf6030, transparent);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .25s;
   }
 
-  .halls--polished .hall-card__features {
-    min-height: 0;
+  .hall-ticket:hover .hall-card::after { opacity: 1; }
+  .hall-ticket:hover .hall-card {
+    transform: translateY(-6px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition-duration: .18s, .35s;
+    filter: drop-shadow(0 15px 22px #ffb30020);
+  }
+
+  .hall-ticket:hover .hall-card__zoom img { transform: scale(1.065); }
+  .hall-ticket:hover .hall-card__zoom span { border-color: #ffda19ad; }
+  .hall-card__zoom:hover span { transform: scale(1.08); }
+  .hall-ticket:hover .hall-card__stub::after { animation: ticket-glint .75s ease-out; }
+  .hall-card__btn:hover { box-shadow: 0 4px 12px #67440038; }
+  .hall-card__btn:hover svg { transform: translateX(3px); }
+}
+
+@keyframes ticket-glint {
+  to { transform: translateX(105%); }
+}
+
+.hall-photo {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: none;
+  color: var(--text-white);
+  background: #09090bcc;
+  backdrop-filter: blur(14px);
+}
+
+.hall-photo[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding-block: 68px 22px;
+  gap: 14px;
+}
+
+.hall-photo::backdrop { background: #080809cf; }
+body:has(.hall-photo[open]) { overflow: hidden; }
+
+.hall-photo__viewport {
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: flex;
+}
+
+.hall-photo__image {
+  background: none;
+  margin: auto;
+  position: relative;
+  cursor: zoom-in;
+  flex: none;
+}
+
+.hall-photo__image img {
+  max-width: 96vw;
+  max-height: calc(100dvh - 142px);
+  border-radius: 12px;
+}
+
+.hall-photo__image svg {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  padding: 9px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #101010aa;
+  color: var(--text-white);
+  border: 1px solid #fff4;
+}
+
+.hall-photo__image[aria-pressed="true"] { cursor: zoom-out; }
+.hall-photo__image[aria-pressed="true"] img {
+  max-height: none;
+  max-width: none;
+  width: max(150vw, 100dvh);
+}
+.hall-photo__image[aria-pressed="true"] svg { display: none; }
+.hall-photo .hall-photo__image:focus-visible { outline-offset: -4px; }
+
+.hall-photo h3 { font-size: 1.25rem; text-align: center; }
+.hall-photo__close { position: absolute; top: 14px; right: 16px; font-size: 24px; }
+
+@media (max-width: 1080px) {
+  .hall-ticket { --gutter: 15px; }
+  .hall-card__btn { padding: 0 10px; gap: 5px; }
+}
+
+@media (max-width: 960px) {
+  .halls__heading { margin-bottom: 0; }
+  .halls__controls { display: flex; gap: 8px; }
+  .halls__grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding-block: var(--heading-gap) 16px;
+  }
+  .halls__grid::-webkit-scrollbar { display: none; }
+  .hall-ticket { scroll-snap-align: start; --gutter: 18px; }
+  .hall-card__cover { height: clamp(200px, 32svh, 320px); }
+  .hall-card__btn { padding-inline: 14px; }
+  .halls__dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+  }
+  .halls__dots span {
+    width: 7px;
+    height: 7px;
+    background: #fff4;
+    font-size: 0;
+    border-radius: 8px;
+    transition: width .3s;
+  }
+  .halls__dots .is-current { background: var(--accent-yellow); width: 22px; }
+}
+
+@media (hover: none), (max-width: 960px) {
+  .hall-ticket {
+    --stub: #ffda15;
+    --ink: var(--text-ink);
+    --button-bg: #151413;
+    --button-ink: var(--text-white);
+    --seam: #2a200a88;
   }
 }
 
-@media (max-width: 480px) {
-  .halls--polished {
-    padding: 70px 0 76px;
-  }
+@media (max-width: 410px) {
+  .hall-ticket { --gutter: 12px; }
+}
 
-  .halls--polished .section-title {
-    margin-bottom: 30px;
-    font-size: 2.55rem;
-  }
+@container (max-width: 365px) {
+  .hall-card__features li { padding-inline: 3px; }
+  .hall-card__features svg { width: 16px; height: 16px; }
+  .hall-card__btn { padding-inline: 9px; gap: 4px; }
+}
 
-  .halls--polished .hall-card__badge {
-    padding: 8px 10px;
-    font-size: 0.7rem;
-  }
+@container (max-width: 349px) {
+  .hall-card__price { font-size: var(--type-ui); }
+  .hall-card__btn svg { display: none; }
+  .hall-card__features { display: grid; grid-template-columns: 1fr 1fr; }
+  .hall-card__features li { padding: 3px 7px; gap: 6px; }
+}
 
-  .halls--polished .hall-card__info {
-    padding: 20px;
-  }
+@media (max-height: 720px) and (max-width: 960px) {
+  .halls { scroll-margin-top: 16px; }
+  .halls__grid { padding-block: 16px; }
+  .hall-card__cover { height: 29svh; min-height: 156px; }
+  .hall-card__info { padding-block: 10px 14px; }
+  .hall-card__info dl > div { min-height: 28px; font-size: var(--type-small); }
+  .hall-card__features { margin-top: 8px; }
+  .hall-card__stub { padding-block: 14px; }
+}
 
-  .halls--polished .hall-card__price {
-    font-size: 1.1rem;
-  }
-
-  .halls--polished .hall-card__btn {
-    padding: 12px 14px;
-    font-size: 0.76rem;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .halls *, .halls *::after { transition: none !important; animation: none !important; }
+  .hall-ticket:hover .hall-card, .hall-ticket:hover .hall-card__zoom img { transform: none; }
+  .halls__grid { scroll-behavior: auto; }
 }

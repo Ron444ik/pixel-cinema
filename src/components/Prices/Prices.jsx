@@ -1,172 +1,139 @@
-import { useState, useRef, useEffect } from 'react'
-import { motion } from 'framer-motion'
-import {
-  FaBirthdayCake,
-  FaClock,
-  FaFilm,
-  FaGamepad,
-  FaMicrophone,
-  FaMoon,
-  FaUsers,
-} from 'react-icons/fa'
+import { Fragment, useState, useSyncExternalStore } from 'react'
+import { FiArrowRight, FiCheck, FiChevronRight, FiClock, FiMonitor } from 'react-icons/fi'
 import { packagesData } from '../../data/prices'
+import { hallsData } from '../../data/halls'
+import { ActivityIcon } from '../About/ActivityIcon'
+import PackageScene from './PackageScene'
 import './Prices.css'
 
-const polishedIconElements = {
-  1: <FaFilm aria-hidden="true" />,
-  2: <FaGamepad aria-hidden="true" />,
-  3: <FaMicrophone aria-hidden="true" />,
-  4: <FaBirthdayCake aria-hidden="true" />,
-  5: <FaMoon aria-hidden="true" />,
-  6: <FaUsers aria-hidden="true" />,
+const compact = window.matchMedia('(max-width: 900px)')
+function subscribe(listener) {
+  compact.addEventListener('change', listener)
+  return () => compact.removeEventListener('change', listener)
 }
 
-// Компонент анимированного счётчика
-const AnimatedCounter = ({ target, duration = 1500 }) => {
-  const [count, setCount] = useState(0)
-  const counterRef = useRef(null)
+const filters = [
+  { value: '', label: 'Все залы' },
+  ...hallsData.map((hall) => ({
+    value: hall.bookingValue,
+    label: hall.name.replace('Зал для', 'Для').replace(' зал', ''),
+  })),
+]
 
-  useEffect(() => {
-    setCount(0)
+const rubles = (amount) => amount.toLocaleString('ru-RU') + ' ₽'
+const duration = (hours) => hours + (hours === 1 ? ' час' : hours < 5 ? ' часа' : ' часов')
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            let start = 0
-            const increment = target / (duration / 16)
-            const timer = setInterval(() => {
-              start += increment
-              if (start >= target) {
-                setCount(target)
-                clearInterval(timer)
-              } else {
-                setCount(Math.floor(start))
-              }
-            }, 16)
-          }
-        })
-      },
-      { threshold: 0.5 }
-    )
-
-    if (counterRef.current) {
-      observer.observe(counterRef.current)
-    }
-
-    return () => {
-      if (counterRef.current) {
-        observer.unobserve(counterRef.current)
-      }
-    }
-  }, [target, duration])
-
+function PackageDetails({ pkg, hall, onBook }) {
+  const bookingHall = hall || (pkg.halls.length === 1 ? pkg.halls[0] : '')
   return (
-    <span ref={counterRef} className="package-card__counter">
-      {count.toLocaleString('ru-RU')}
-    </span>
+    <article className="prices__panel" id={`package-${pkg.id}`} aria-label={pkg.name}>
+      <PackageScene scene={pkg.scene} />
+      {pkg.popular && <span className="prices__hit">Хит</span>}
+      <div className="prices__details">
+        <h3>{pkg.name}</h3>
+        <div className="prices__meta">
+          <span>
+            <FiClock aria-hidden="true" />
+            {duration(pkg.hours)}
+          </span>
+          <span>
+            <FiMonitor aria-hidden="true" />
+            {pkg.hall}
+          </span>
+        </div>
+        <ul className="prices__perks">
+          {pkg.includes.map((item) => (
+            <li key={item}>
+              <FiCheck aria-hidden="true" />
+              {item}
+            </li>
+          ))}
+        </ul>
+        <div className="prices__pay">
+          <strong>
+            {rubles(pkg.price)} <del>{rubles(pkg.oldPrice)}</del>
+          </strong>
+          <button type="button" className="prices__book" onClick={() => onBook(pkg, bookingHall)}>
+            Забронировать <FiArrowRight aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </article>
   )
 }
 
-const Prices = ({ variant = 'classic' }) => {
-  const isPolished = variant === 'polished'
-  // Функция скролла к форме бронирования
-  const handleBookingClick = () => {
-    const bookingSection = document.getElementById('booking')
-    if (bookingSection) {
-      bookingSection.scrollIntoView({ behavior: 'smooth' })
+export default function Prices({ onBook }) {
+  const mobile = useSyncExternalStore(subscribe, () => compact.matches)
+  const [hall, setHall] = useState('')
+  const [chosen, setChosen] = useState(packagesData.find((pkg) => pkg.popular))
+  const [collapsed, setCollapsed] = useState(false)
+  const options = packagesData.filter((pkg) => !hall || pkg.halls.includes(hall))
+  const active = options.includes(chosen) ? chosen : options[0]
+
+  function choose(pkg, button) {
+    const closing = mobile && pkg === active && !collapsed
+    setChosen(pkg)
+    setCollapsed(closing)
+    if (mobile && !closing) {
+      // Closing the preceding panel moves the next row upwards.
+      requestAnimationFrame(() => {
+        const top = button.getBoundingClientRect().top
+        if (top < 86 || button.nextElementSibling?.getBoundingClientRect().bottom > window.innerHeight) {
+          button.scrollIntoView({
+            block: 'start',
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+          })
+        }
+      })
     }
   }
 
+  const details = <PackageDetails key={active.id} pkg={active} hall={hall} onBook={onBook} />
   return (
-    <section className={`prices${isPolished ? ' prices--polished' : ''}`} id="prices" data-aos="fade-up">
-      <div className="container">
-        {/* Заголовок секции */}
-        <h2 className="section-title">ПАКЕТЫ УСЛУГ</h2>
-
-        {/* Подзаголовок */}
-        <p className="prices__subtitle">
-          Готовые комплексы — выбери и забронируй!
-        </p>
-
-        {/* Карточки пакетов */}
-        <div className="packages__grid">
-          {packagesData.map((pkg, index) => (
-            <motion.div
-              key={pkg.id}
-              className={`package-card ${pkg.popular ? 'package-card--popular' : ''}`}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1, duration: 0.5 }}
-              whileHover={isPolished ? { y: -4 } : { y: -8, scale: 1.02 }}
-            >
-              {/* Бейдж Популярное */}
-              {pkg.popular && (
-                <div className="package-card__popular-badge">{isPolished ? 'Хит' : '🔥 Хит'}</div>
-              )}
-
-              {/* Иконка */}
-              <div className="package-card__icon">
-                {isPolished ? polishedIconElements[pkg.id] : pkg.icon}
-              </div>
-
-              {/* Название пакета */}
-              <h3 className="package-card__name">{pkg.name}</h3>
-
-              {/* Длительность */}
-              <div className="package-card__duration">
-                <span className="package-card__duration-icon">
-                  {isPolished ? <FaClock aria-hidden="true" /> : '⏱'}
-                </span>
-                {pkg.duration}
-              </div>
-
-              {/* Зал */}
-              <p className="package-card__hall">{pkg.hall}</p>
-
-              {/* Разделитель */}
-              <div className="package-card__divider"></div>
-
-              {/* Что включено */}
-              <ul className="package-card__includes">
-                {pkg.includes.map((item, i) => (
-                  <li key={i} className="package-card__include-item">
-                    <span className="package-card__check">✓</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              {/* Разделитель */}
-              <div className="package-card__divider"></div>
-
-              {/* Цена */}
-              <div className="package-card__price-section">
-                <span className="package-card__old-price">{pkg.oldPrice} ₽</span>
-                <div className="package-card__price-wrapper">
-                  {isPolished ? (
-                    <span className="package-card__counter">{pkg.price.toLocaleString('ru-RU')}</span>
-                  ) : (
-                    <AnimatedCounter target={pkg.price} />
-                  )}
-                  <span className="package-card__currency">₽</span>
-                </div>
-              </div>
-
-              {/* Кнопка */}
+    <section className="prices" id="prices" aria-labelledby="prices-title">
+      <div className="container prices__layout">
+        <div className="prices__menu">
+          <h2 id="prices-title">Пакеты услуг</h2>
+          <div className="prices__filters" role="group" aria-label="Выбор зала">
+            {filters.map((filter) => (
               <button
-                className="package-card__btn glow-btn"
-                onClick={handleBookingClick}
+                key={filter.value}
+                type="button"
+                aria-pressed={hall === filter.value}
+                onClick={() => {
+                  setHall(filter.value)
+                  setCollapsed(false)
+                }}
               >
-                Забронировать
+                {filter.label}
               </button>
-            </motion.div>
-          ))}
+            ))}
+          </div>
+          {options.map((pkg) => {
+            const open = pkg === active && !(mobile && collapsed)
+            return (
+              <Fragment key={pkg.id}>
+                <button
+                  type="button"
+                  className="prices__choice"
+                  aria-expanded={mobile ? open : undefined}
+                  aria-pressed={!mobile ? open : undefined}
+                  aria-controls={open ? `package-${pkg.id}` : undefined}
+                  onClick={(event) => choose(pkg, event.currentTarget)}
+                >
+                  <ActivityIcon name={pkg.scene} />
+                  <span>{pkg.name}</span>
+                  <small>{duration(pkg.hours)}</small>
+                  <strong>{rubles(pkg.price)}</strong>
+                  <FiChevronRight aria-hidden="true" />
+                </button>
+                {mobile && open && details}
+              </Fragment>
+            )
+          })}
         </div>
+        {!mobile && details}
       </div>
     </section>
   )
 }
-
-export default Prices

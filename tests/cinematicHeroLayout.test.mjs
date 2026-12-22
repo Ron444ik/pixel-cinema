@@ -1,15 +1,20 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import { hallsData } from '../src/data/halls.js'
 
-const heroCss = readFileSync(
-  new URL('../src/components/CinematicHero/CinematicHero.css', import.meta.url),
-  'utf8',
-)
+const css = readFileSync(new URL('../src/components/CinematicHero/CinematicHero.css', import.meta.url), 'utf8')
 
-test('desktop cinematic hero is compact and does not show a scroll hint', () => {
-  assert.match(heroCss, /min-height:\s*clamp\(600px, 78svh, 780px\)/)
-  assert.match(heroCss, /min-height:\s*600px/)
-  assert.match(heroCss, /\.hero-cinematic__content\.container\s*\{[^}]*padding-top:\s*132px/s)
-  assert.match(heroCss, /\.hero-cinematic__scroll\s*\{[^}]*display:\s*none/s)
+test('cinematic hero fills the viewport and respects reduced motion', () => {
+  assert.match(css, /min-height:\s*100svh/)
+  assert.match(css, /prefers-reduced-motion:\s*reduce/)
+})
+
+test('every selectable hall has a local photo and a distinct booking value', () => {
+  assert.ok(hallsData.some(room => room.id === 3))
+  assert.equal(new Set(hallsData.map(room => room.bookingValue)).size, hallsData.length)
+  for (const room of hallsData) {
+    assert.ok(room.bookingValue)
+    assert.ok(readFileSync(new URL('../public' + room.image, import.meta.url)).length)
+  }
 })

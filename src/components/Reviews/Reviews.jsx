@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import FilmReviews from './FilmReviews'
 import { FaStar } from 'react-icons/fa'
 import { reviewsData } from '../../data/reviews'
 import './Reviews.css'
@@ -32,12 +32,12 @@ const ReviewCard = ({ review }) => (
 )
 
 const Reviews = ({ variant = 'classic' }) => {
-  const isPolished = variant === 'polished'
+  if (variant === 'polished') return <FilmReviews />
   // Дублируем отзывы для бесшовной прокрутки
   const duplicatedReviews = [...reviewsData, ...reviewsData]
 
   return (
-    <section className={`reviews${isPolished ? ' reviews--polished' : ''}`} id="reviews" data-aos="fade-up">
+    <section className="reviews" id="reviews" data-aos="fade-up">
       <div className="container">
         {/* Заголовок секции */}
         <h2 className="section-title">ОТЗЫВЫ</h2>

@@ -15,8 +15,10 @@ test('cinematic mobile contacts follow the menu instead of sticking to the viewp
 })
 
 test('cinematic mobile booking button keeps a readable compact label', () => {
+  const appCss = readFileSync(new URL('../src/App.css', import.meta.url), 'utf8')
+  assert.match(appCss, /--type-small:\s*0?\.875rem;/)
   assert.match(
     navbarCss,
-    /\.navbar__mobile-menu--cinematic \.navbar__booking-btn\s*\{[^}]*font-size:\s*0\.84rem[^}]*letter-spacing:\s*0\.04em/s,
+    /\.navbar__mobile-menu--cinematic \.navbar__booking-btn\s*\{[^}]*font-size:\s*var\(--type-small\)[^}]*letter-spacing:\s*0\.04em/s,
   )
 })
