@@ -1,167 +1,127 @@
 .hero-cinematic {
-  position: relative;
-  isolation: isolate;
   overflow: hidden;
-  background: #080809;
-}
-
-.hero-cinematic__frame,
-.hero-cinematic__shade {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.hero-cinematic__frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 60%;
-  filter: brightness(1.03) saturate(1.04);
-  transform: scale(1.015);
-}
-
-.hero-cinematic__shade {
-  z-index: 2;
-  background:
-    radial-gradient(ellipse at 69% 30%, #ffae2924, transparent 38%),
-    linear-gradient(90deg, #060607fa, #060608c9 29%, transparent 69%),
-    linear-gradient(#030304ed, transparent 28%, transparent 65%, #060607fa);
+  background: radial-gradient(ellipse at 68% 50%, #372007 0%, transparent 54%),
+    linear-gradient(#070707 75%, var(--bg-primary));
 }
 
 .hero-cinematic__content.container {
   position: relative;
-  z-index: 3;
-  min-height: 100vh;
   min-height: 100svh;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-block: 115px 140px;
+  align-items: center;
+  padding-block: 122px 64px;
 }
 
-.hero-cinematic__copy {
-  animation: cinematic-copy .75s ease-out both;
+.hero-cinematic__art {
+  position: absolute;
+  left: 71%;
+  top: calc(50% + 32px);
+  transform: translate(-50%, -50%);
+  width: min(65vw, 105svh, 880px);
+  height: auto;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(transparent, #000b 3%, black 10%, black 91%, transparent),
+    linear-gradient(90deg, transparent, black 11%, black 88%, transparent);
+  mask-composite: intersect;
 }
 
-.hero-cinematic__eyebrow {
-  margin-bottom: 22px;
-  color: var(--accent-yellow);
-  font-size: var(--type-small);
-  font-weight: 700;
-  letter-spacing: .24em;
-  text-transform: uppercase;
-}
-
-.hero-cinematic__eyebrow::before {
-  content: '';
-  display: inline-block;
-  width: 38px;
-  height: 2px;
-  margin-right: 16px;
-  background: currentColor;
-  vertical-align: middle;
-}
+.hero-cinematic__copy { position: relative; }
 
 .hero-cinematic__title {
-  font: 400 clamp(4.7rem, 7.1vw, 7rem)/.95 var(--font-pixel);
-  letter-spacing: -.052em;
+  font: 400 min(7.55vw, 96px)/1 var(--font-pixel);
+  letter-spacing: -.055em;
   color: var(--accent-yellow);
-  text-shadow: 0 4px #ad6900, 0 6px #572d00, 0 10px 32px #0009;
+  text-shadow: 0 4px #b47205, 0 7px #613000, 0 16px 44px #ffad001f;
 }
 
 .hero-cinematic__lead {
-  margin-top: 32px;
-  font-size: var(--type-card);
-  font-weight: 600;
-  line-height: 1.18;
-  letter-spacing: -.035em;
-  color: var(--text-white);
+  margin-top: 30px;
+  font-size: clamp(24px, 2.85vw, 40px);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -.045em;
 }
+
+.hero-cinematic__location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-gray);
+  margin-top: 18px;
+  font-size: var(--type-body);
+}
+
+.hero-cinematic__location svg { color: var(--accent-yellow); }
 
 .hero-cinematic__cta {
   min-width: 260px;
   min-height: 60px;
-  margin-top: 34px;
+  margin-top: 36px;
   padding: 14px 24px;
 }
 
-@keyframes cinematic-copy {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+.hero-cinematic__copy { animation: pixel-intro .55s ease-out both; }
+.hero-cinematic__art { animation: pixel-intro .8s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cinematic__copy, .hero-cinematic__art { animation: none; }
+  .hero-cinematic__cta, .hero-cinematic__cta svg { transition: none; }
 }
 
-@media (max-width: 768px) {
-  .hero-cinematic { background: #090808; }
+@keyframes pixel-intro {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
 
-  .hero-cinematic__frame::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 19%;
-    background: var(--photo) center bottom / cover;
-    filter: blur(34px) saturate(1.04);
-    opacity: .55;
-    mask-image: linear-gradient(transparent 37%, black 60%, #000b 77%, transparent);
-  }
-
-  .hero-cinematic__frame img {
-    height: 54%;
-    object-position: 58% 55%;
-    mask-image: linear-gradient(black 60%, #000c 76%, #0006 91%, transparent);
-  }
-
-  .hero-cinematic__shade {
-    background:
-      radial-gradient(ellipse at 69% 30%, #ffae2924, transparent 38%),
-      linear-gradient(#050505b0, transparent 20%, #06060724 32%, #0806064a 43%, #08070645 53%, #08070799 66%, #070708 86%);
+@media (max-width: 760px), (max-width: 1000px) and (orientation: portrait) {
+  .hero-cinematic {
+    background: radial-gradient(ellipse at 50% 37%, #261804, transparent 46%),
+      linear-gradient(#070707 75%, var(--bg-primary));
   }
 
   .hero-cinematic__content.container {
-    justify-content: flex-end;
-    padding-block: max(190px, 38svh) clamp(42px, 10svh, 100px);
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 86px 40px;
+    gap: clamp(14px, 3svh, 32px);
+    text-align: center;
   }
 
-  .hero-cinematic__copy { width: 100%; max-width: 500px; margin-inline: auto; }
-  .hero-cinematic__eyebrow { margin-bottom: 14px; font-size: var(--type-caption); letter-spacing: .16em; }
-  .hero-cinematic__title { font-size: clamp(3.4rem, 17.45vw, 5rem); }
-  .hero-cinematic__lead { margin-top: 22px; font-size: var(--type-subtitle); }
-  .hero-cinematic__cta { width: 100%; min-width: 0; margin-top: 26px; }
-}
-
-@media (max-width: 375px) {
-  .hero-cinematic__eyebrow { letter-spacing: .1em; }
-  .hero-cinematic__eyebrow::before { width: 24px; margin-right: 10px; }
-}
-
-@media (max-width: 768px) and (max-height: 760px) {
-  .hero-cinematic__content.container { padding-block: max(152px, 32svh) 44px; }
-  .hero-cinematic__lead, .hero-cinematic__cta { margin-top: 18px; }
-}
-
-@media (min-width: 540px) and (max-width: 960px) and (max-height: 480px) {
-  .hero-cinematic__content.container { padding-top: 96px; padding-bottom: 16px; }
-  .hero-cinematic__frame img { height: 100%; mask-image: none; }
-  .hero-cinematic__frame::before { display: none; }
-  .hero-cinematic__shade { background: linear-gradient(90deg, #060608ef, #06060833), linear-gradient(transparent 45%, #060608df); }
-  .hero-cinematic__copy { margin: 0; width: 52%; }
-  .hero-cinematic__title { font-size: 3rem; }
-  .hero-cinematic__eyebrow { font-size: var(--type-caption); }
-  .hero-cinematic__eyebrow::before { display: none; }
-  .hero-cinematic__lead { font-size: var(--type-body); }
-  .hero-cinematic__cta { min-height: 46px; padding: 10px; max-width: 240px; }
-  .hero-cinematic__eyebrow { margin-bottom: 10px; }
-  .hero-cinematic__lead, .hero-cinematic__cta { margin-top: 14px; }
-}
-
-@media (min-width: 540px) and (max-width: 960px) and (max-height: 360px) {
-  .hero-cinematic__content.container { padding-block: 80px 10px; }
-  .hero-cinematic__title { font-size: 2.5rem; }
-  .hero-cinematic__lead, .hero-cinematic__cta { margin-top: 10px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-cinematic * {
-    transition: none !important;
-    animation: none !important;
+  .hero-cinematic__art {
+    position: static;
+    transform: none;
+    max-width: none;
+    width: min(116vw, 65svh, 730px);
   }
+
+  .hero-cinematic__copy { width: min(100%, 430px); }
+  .hero-cinematic__title { font-size: min(17vw, 84px); }
+  .hero-cinematic__lead { margin-top: 20px; font-size: clamp(23px, 6.8vw, 32px); }
+  .hero-cinematic__location { justify-content: center; margin-top: 12px; font-size: var(--type-small); }
+  .hero-cinematic__cta { width: 100%; min-width: 0; margin-top: 24px; min-height: 54px; }
+}
+
+@media (max-width: 760px) and (max-height: 700px) {
+  .hero-cinematic__content.container { padding-block: 82px 20px; gap: 12px; }
+  .hero-cinematic__art { width: min(112vw, 57svh); }
+  .hero-cinematic__title { font-size: min(17vw, 10svh); }
+  .hero-cinematic__lead { margin-top: 16px; font-size: 22px; }
+  .hero-cinematic__location { margin-top: 8px; }
+  .hero-cinematic__cta { margin-top: 18px; min-height: 48px; padding-block: 10px; }
+}
+
+@media (min-width: 540px) and (max-height: 480px) {
+  .hero-cinematic__content.container {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    padding-block: 84px 24px;
+  }
+
+  .hero-cinematic__art { position: absolute; transform: translate(-50%, -50%); width: min(61vw, 102svh); }
+  .hero-cinematic__title { font-size: 7vw; }
+  .hero-cinematic__lead { margin-top: 16px; font-size: 21px; }
+  .hero-cinematic__location { justify-content: flex-start; font-size: 13px; margin-top: 8px; }
+  .hero-cinematic__cta { margin-top: 16px; min-width: 0; min-height: 44px; width: 206px; padding: 10px; }
 }

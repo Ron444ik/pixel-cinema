@@ -98,7 +98,7 @@ export default function ContactSection() {
           <dl>
             <ContactRow icon={FaMapMarkerAlt} label="Демо-локация" value={city} />
             <ContactRow icon={FaClock} label="Ежедневно" value="09:00 — 06:00" />
-            <ContactRow icon={FaPhone} label="Телефон" value={siteInfo.phone} copy={siteInfo.phone} />
+            <ContactRow icon={FaPhone} label="Телефон · демо" value={siteInfo.phone} />
             <ContactRow
               icon={FaTelegramPlane}
               label="Telegram · демо"

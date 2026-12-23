@@ -48,7 +48,7 @@ function App() {
       <Navbar variant={comparedSections.navbar} />
       
       {/* Главный экран */}
-      <CinematicHero onBook={bookHall} />
+      <CinematicHero />
       
       {/* Секция о нас */}
       <About variant={comparedSections.about} />
