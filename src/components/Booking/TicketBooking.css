@@ -23,24 +23,11 @@
 .booking-panel .heading {
   margin-bottom: var(--heading-gap);
 }
-.booking-panel .demo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--text-gray);
-  font-size: var(--type-small);
-  font-weight: 500;
-  letter-spacing: -0.012em;
-}
 .booking-panel svg {
   width: 19px;
   height: 19px;
   color: inherit;
   flex: none;
-}
-.booking-panel .demo svg {
-  color: var(--accent-yellow);
-  width: 17px;
 }
 .booking-panel .layout {
   display: grid;
@@ -264,7 +251,6 @@
 }
 
 @media (max-width: 900px) {
-  .booking-panel .heading .demo,
   .booking-panel .eyebrow,
   .booking-panel .bars,
   .booking-panel .summary {
@@ -382,10 +368,6 @@
   }
   .booking-panel .submit {
     height: 54px;
-  }
-  .booking-panel .demo.mobile {
-    justify-content: center;
-    font-size: var(--type-caption);
   }
 }
 @media (max-width: 900px) {

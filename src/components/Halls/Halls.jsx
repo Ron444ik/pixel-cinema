@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { FiArrowLeft, FiArrowRight, FiMaximize, FiMonitor, FiUsers, FiVolume2, FiX, FiZoomIn } from 'react-icons/fi'
+import { FiArrowLeft, FiArrowRight, FiMaximize, FiX, FiZoomIn } from 'react-icons/fi'
+import { FaUsers, FaVolumeUp } from 'react-icons/fa'
 import { hallsData } from '../../data/halls'
-import { ActivityIcon } from '../About/ActivityIcon'
+import { ActivityIcon } from '../ActivityIcon'
 import './Halls.css'
 
 const featureIcons = {
@@ -105,9 +106,9 @@ function HallTicket({ hall, onBook, onPreview }) {
 
           <div className="hall-card__info">
             <dl>
-              <div><dt><FiUsers />Вместимость</dt><dd>{hall.capacity}</dd></div>
-              <div><dt><FiMonitor />Экран</dt><dd>{hall.screen}</dd></div>
-              <div><dt><FiVolume2 />Звук</dt><dd>{hall.sound}</dd></div>
+              <div><dt><FaUsers aria-hidden="true" />Вместимость</dt><dd>{hall.capacity}</dd></div>
+              <div><dt><ActivityIcon name="screen" />Экран</dt><dd>{hall.screen}</dd></div>
+              <div><dt><FaVolumeUp aria-hidden="true" />Звук</dt><dd>{hall.sound}</dd></div>
             </dl>
             <ul className="hall-card__features">
               {hall.features.map(feature => (

@@ -120,7 +120,7 @@
   line-height: 1.14;
 }
 
-.hall-card__zoom span, .halls__controls button, .hall-photo__close {
+.hall-card__zoom span, .hall-photo__close {
   display: grid;
   place-items: center;
   width: 44px;
@@ -185,9 +185,9 @@
 }
 
 .hall-card__features svg {
-  width: 17px;
-  height: 17px;
-  filter: drop-shadow(0 1px 1px black);
+  width: 15px;
+  height: 15px;
+  color: var(--accent-yellow);
 }
 
 .hall-card__stub {
@@ -391,6 +391,23 @@ body:has(.hall-photo[open]) { overflow: hidden; }
 @media (max-width: 960px) {
   .halls__heading { margin-bottom: 0; }
   .halls__controls { display: flex; gap: 8px; }
+  .halls__controls button {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #ffda18a6;
+    border-radius: 11px;
+    background: #1d1a0ff5;
+    color: var(--accent-yellow);
+    font-size: 21px;
+    transition: transform .25s;
+  }
+  .halls__controls svg { stroke-width: 2.4; }
+  .halls__controls button:focus-visible { outline: 2px solid var(--accent-yellow); outline-offset: 3px; }
+  @media (hover: hover) {
+    .halls__controls button:hover { background: var(--accent-yellow); color: var(--text-ink); }
+  }
   .halls__grid {
     grid-template-columns: none;
     grid-auto-flow: column;
@@ -439,7 +456,6 @@ body:has(.hall-photo[open]) { overflow: hidden; }
 
 @container (max-width: 365px) {
   .hall-card__features li { padding-inline: 3px; }
-  .hall-card__features svg { width: 16px; height: 16px; }
   .hall-card__btn { padding-inline: 9px; gap: 4px; }
 }
 

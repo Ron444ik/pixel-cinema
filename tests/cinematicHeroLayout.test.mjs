@@ -5,8 +5,8 @@ import { hallsData } from '../src/data/halls.js'
 
 const css = readFileSync(new URL('../src/components/CinematicHero/CinematicHero.css', import.meta.url), 'utf8')
 
-test('cinematic hero fills the viewport and respects reduced motion', () => {
-  assert.match(css, /min-height:\s*100svh/)
+test('cinematic hero leaves room for the next section and respects reduced motion', () => {
+  assert.match(css, /min-height:\s*clamp\(680px, 89svh, 820px\)/)
   assert.match(css, /prefers-reduced-motion:\s*reduce/)
 })
 

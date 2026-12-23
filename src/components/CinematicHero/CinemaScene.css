@@ -1,0 +1,97 @@
+.hero-cinematic__art {
+  --aim-x: 0;
+  --aim-y: 0;
+}
+
+.cinema-light {
+  position: absolute;
+  inset: -13% -8%;
+  background:
+    radial-gradient(ellipse at 53% 48%, #ffd982 0%, #ff9d0a8a 24%, transparent 50%),
+    repeating-conic-gradient(from 16deg, #ffb02a63, transparent 5deg, #ffbc4220 17deg, transparent 26deg);
+  mask-image: radial-gradient(ellipse closest-side, black 35%, transparent);
+  filter: blur(5px);
+}
+
+.cinema-dust {
+  position: absolute;
+  inset: -5% 0;
+  background:
+    radial-gradient(circle, #ffdc82 0 .7px, transparent 1.4px) 10% 20% / 11% 17%,
+    radial-gradient(circle, #ffbf4399 .6px, transparent 1.2px) 30% 65% / 7% 9%,
+    radial-gradient(circle, #fff3cf 0 1px, transparent 1.6px) 45% 0 / 19% 29%;
+  mask-image: radial-gradient(ellipse closest-side, #000 52%, transparent);
+  rotate: 13deg;
+}
+
+.cinema-piece {
+  position: absolute;
+  translate: -50% -50%;
+  transform: rotate(var(--angle));
+  --lift: .75cqw;
+  --rock: 2deg;
+}
+
+.cinema-piece img {
+  width: 100%;
+  filter: drop-shadow(0 1.2cqw 1.1cqw #18090073);
+}
+
+.cinema-piece--cube img { filter: drop-shadow(0 0 1.2cqw #ffac00bd); }
+.cinema-piece--cube, .cinema-piece--corn { --lift: 1.3cqw; --rock: 13deg; }
+.cinema-piece--tub, .cinema-piece--slate { --lift: .42cqw; --rock: 1deg; }
+.cinema-piece--mic { --lift: 1.2cqw; --rock: 4deg; }
+.cinema-piece--pad { --tilt: 10deg; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cinema-light {
+    transform: translate(calc(var(--aim-x) * 10%), calc(var(--aim-y) * 8%));
+    transition: transform .65s ease-out;
+    animation: projector-on 1.35s ease-out both;
+  }
+
+  .cinema-piece {
+    transform: perspective(95cqw)
+      translate(calc(var(--aim-x) * var(--depth) * 1.6cqw), calc(var(--aim-y) * var(--depth) * 1.2cqw))
+      rotateY(calc(var(--aim-x) * var(--tilt, 0deg)))
+      rotateX(calc(var(--aim-y) * var(--tilt, 0deg) * -1))
+      rotate(var(--angle));
+    transition: transform .52s cubic-bezier(.18,.72,.28,1);
+  }
+
+  .cinema-launch {
+    animation: cinema-burst .94s calc(.18s + var(--delay)) cubic-bezier(.18,.78,.23,1.13) both;
+  }
+
+  .cinema-piece img {
+    animation: cinema-float var(--period) var(--phase) ease-in-out infinite alternate;
+  }
+
+  .cinema-dust { animation: cinema-drift 8s ease-in-out infinite alternate; }
+  .is-paused .cinema-piece img, .is-paused .cinema-dust { animation-play-state: paused; }
+}
+
+@keyframes cinema-drift {
+  from { transform: translate(-3%, 4%); opacity: .4; }
+  to { transform: translate(3%, -5%); opacity: .95; }
+}
+
+@keyframes projector-on {
+  0% { opacity: 0; scale: .48; }
+  43% { opacity: 1; scale: 1.15; }
+  100% { opacity: .83; scale: 1; }
+}
+
+@keyframes cinema-burst {
+  0% {
+    opacity: 0;
+    transform: translate(var(--origin-x), var(--origin-y)) scale(.42) rotate(-25deg);
+  }
+  45% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes cinema-float {
+  from { transform: translateY(calc(-1 * var(--lift))) rotate(calc(-1 * var(--rock))); }
+  to { transform: translateY(var(--lift)) rotate(var(--rock)); }
+}

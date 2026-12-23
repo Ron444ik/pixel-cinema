@@ -6,7 +6,6 @@ import 'aos/dist/aos.css'
 import Navbar from './components/Navbar/Navbar'
 import CinematicHero from './components/CinematicHero/CinematicHero'
 import About from './components/About/About'
-import { ActivityDefinitions } from './components/About/ActivityIcon'
 import Halls from './components/Halls/Halls'
 import Prices from './components/Prices/Prices'
 import Reviews from './components/Reviews/Reviews'
@@ -43,7 +42,6 @@ function App() {
 
   return (
     <div className="app">
-      <ActivityDefinitions />
       {/* Навигация */}
       <Navbar variant={comparedSections.navbar} />
       

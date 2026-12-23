@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { FiCalendar, FiCheck, FiChevronDown, FiChevronLeft, FiChevronRight, FiClock } from 'react-icons/fi'
-import { ActivityIcon } from '../About/ActivityIcon'
+import { FiCheck, FiChevronDown, FiChevronLeft, FiChevronRight } from 'react-icons/fi'
+import { FaCalendarAlt, FaClock } from 'react-icons/fa'
+import { ActivityIcon } from '../ActivityIcon'
 import { packagesData } from '../../data/prices'
 import { calendarDays, clockLabel, dateLabel, monthStart, startHours, validStart } from '../../utils/booking'
 
@@ -186,7 +187,7 @@ export function SessionPickers({ date, time, now, chooseDate, chooseTime, ...pro
         label="Дата"
         trigger={
           <>
-            <FiCalendar />
+            <FaCalendarAlt aria-hidden="true" />
             <span>
               {dateLabel(date)}
               {year}
@@ -212,7 +213,7 @@ export function SessionPickers({ date, time, now, chooseDate, chooseTime, ...pro
         label="Начало сеанса"
         trigger={
           <>
-            <FiClock />
+            <FaClock aria-hidden="true" />
             {clockLabel(time)}
           </>
         }

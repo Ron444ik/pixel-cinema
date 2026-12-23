@@ -18,6 +18,9 @@
   background: var(--accent-yellow);
   color: var(--text-ink);
 }
+.booking-panel .booking-mode button:not(.isOn) svg {
+  color: var(--accent-yellow);
+}
 
 .booking-panel .session-fields {
   display: flex;
@@ -119,8 +122,9 @@
 }
 .booking-panel .package-option svg:first-child,
 .booking-panel #package-choice svg:first-child {
-  width: 36px;
-  height: 36px;
+  width: 23px;
+  height: 23px;
+  color: var(--accent-yellow);
 }
 .booking-panel .package-option small {
   color: var(--text-gray);

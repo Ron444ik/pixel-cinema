@@ -1,14 +1,13 @@
 import { useState } from 'react'
-import { ActivityIcon } from './ActivityIcon'
 import './About.css'
 
 const activities = [
-  { id: 'cinema', title: 'Кино', text: 'Смотрите фильмы на большом экране с объёмным звуком.' },
-  { id: 'games', title: 'Игры', text: 'Играйте с друзьями на PS4 и PS5 в отдельном зале.' },
-  { id: 'karaoke', title: 'Караоке', text: 'Выберите любимую песню и спойте её вместе с друзьями.' },
-  { id: 'dice', title: 'Настолки', text: 'Выбирайте настольные игры для двоих или целой компании.' },
-  { id: 'pizza', title: 'Своя еда', text: 'Берите с собой любимые закуски и напитки.' },
-  { id: 'party', title: 'Праздники', text: 'Отметьте день рождения или соберите коллег на корпоратив.' },
+  { id: 'cinema', image: '/images/hero/slate.webp', title: 'Кино', text: 'Смотрите фильмы на большом экране с объёмным звуком.' },
+  { id: 'games', image: '/images/hero/pad.webp', title: 'Игры', text: 'Играйте с друзьями на PS4 и PS5 в отдельном зале.' },
+  { id: 'karaoke', image: '/images/hero/mic.webp', title: 'Караоке', text: 'Выберите любимую песню и спойте её вместе с друзьями.' },
+  { id: 'dice', image: '/images/about/dice.webp', title: 'Настолки', text: 'Выбирайте настольные игры для двоих или целой компании.' },
+  { id: 'pizza', image: '/images/about/pizza.webp', title: 'Своя еда', text: 'Берите с собой любимые закуски и напитки.' },
+  { id: 'party', image: '/images/about/party.webp', title: 'Праздники', text: 'Отметьте день рождения или соберите коллег на корпоратив.' },
 ]
 
 function About() {
@@ -38,6 +37,7 @@ function About() {
           {activities.map((activity, index) => (
             <button
               key={activity.id}
+              data-activity={activity.id}
               type="button"
               aria-pressed={activity === active}
               aria-controls="activity-preview"
@@ -47,7 +47,7 @@ function About() {
               onClick={() => setActive(activity)}
               onKeyDown={event => handleKeyDown(event, index)}
             >
-              <ActivityIcon name={activity.id} />
+              <img src={activity.image} alt="" draggable="false" fetchpriority="low" />
               {activity.title}
             </button>
           ))}
@@ -61,7 +61,7 @@ function About() {
                 className={`about__item about__item--${activity.id}`}
                 data-active={activity === active}
               >
-                <ActivityIcon name={activity.id} />
+                <img src={activity.image} alt="" draggable="false" fetchpriority="low" />
               </div>
             ))}
           </div>

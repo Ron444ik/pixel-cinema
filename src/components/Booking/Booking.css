@@ -254,25 +254,8 @@
   text-align: center;
 }
 
-.booking__map {
-  width: 100%;
+.booking__bottom .contact-map {
   height: 300px;
-  border: 2px solid var(--border-glow);
-  border-radius: 10px;
-  overflow: hidden;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.booking__map:hover {
-  border-color: var(--accent-yellow);
-  box-shadow: var(--glow-yellow);
-}
-
-.booking__map iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  filter: grayscale(0.3) brightness(0.85) contrast(1.1);
 }
 
 /* ===================================
@@ -297,7 +280,7 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  .booking__map {
+  .booking__bottom .contact-map {
     height: 280px;
   }
 }
@@ -339,7 +322,7 @@
     font-size: 0.85rem;
   }
 
-  .booking__map {
+  .booking__bottom .contact-map {
     height: 220px;
   }
 

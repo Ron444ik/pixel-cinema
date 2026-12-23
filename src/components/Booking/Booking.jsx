@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import { FaPhone, FaTelegramPlane, FaClock, FaMapMarkerAlt } from 'react-icons/fa'
 import { siteInfo } from '../../data/siteInfo'
 import { isValidRussianPhone } from '../../utils/phone'
+import CityMap from './CityMap'
 import './Booking.css'
 import TicketBooking from './TicketBooking'
 import ContactSection from './ContactSection'
@@ -59,17 +60,7 @@ function LocationMap() {
   return (
     <div className="booking__bottom" data-aos="fade-up" data-aos-delay="200">
       <h3 className="booking__map-title">📍 Ярославль · демо-локация</h3>
-      <div className="booking__map">
-        <iframe
-          src="https://yandex.ru/map-widget/v1/?ll=39.8735%2C57.6299&z=13&lang=ru_RU"
-          width="100%"
-          height="100%"
-          frameBorder="0"
-          allowFullScreen={true}
-          title="Демонстрационная карта Ярославля"
-          loading="lazy"
-        />
-      </div>
+      <CityMap />
     </div>
   )
 }

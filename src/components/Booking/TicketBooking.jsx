@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { FiArrowRight, FiClock, FiCheck, FiFilm, FiInfo, FiMinus, FiPlus } from 'react-icons/fi'
+import { FiArrowRight, FiCheck, FiMinus, FiPlus } from 'react-icons/fi'
+import { FaClock, FaTicketAlt } from 'react-icons/fa'
 import { hallsData } from '../../data/halls'
 import { packagesData } from '../../data/prices'
 import { PackagePicker, SessionPickers } from './BookingPicker'
@@ -10,13 +11,6 @@ import { scrollToSection } from '../../utils/scrollToSection'
 import BookingTicket from './BookingTicket'
 import './TicketBooking.css'
 import './BookingPicker.css'
-
-const demo = (
-  <>
-    <FiInfo />
-    Демо-форма. Данные никуда не отправляются.
-  </>
-)
 
 function Choice({ selected, onClick, children, ...props }) {
   return (
@@ -134,7 +128,6 @@ export default function TicketBooking({ request }) {
       <div className="container">
         <div className="heading">
           <h2 id="booking-title">Забронировать зал</h2>
-          <div className="demo">{demo}</div>
         </div>
         <div className="layout">
           {done ? (
@@ -150,11 +143,11 @@ export default function TicketBooking({ request }) {
             <form className="sheet" onSubmit={handleSubmit(submit)} noValidate data-picker={opened}>
               <div className="booking-mode" role="group" aria-label="Формат посещения">
                 <Choice selected={!pkg} onClick={() => switchMode(false)}>
-                  <FiClock />
+                  <FaClock aria-hidden="true" />
                   Почасовая аренда
                 </Choice>
                 <Choice selected={!!pkg} onClick={() => switchMode(true)}>
-                  <FiFilm />
+                  <FaTicketAlt aria-hidden="true" />
                   Пакет услуг
                 </Choice>
               </div>
@@ -253,7 +246,6 @@ export default function TicketBooking({ request }) {
                   Отправить заявку <FiArrowRight />
                 </button>
               </div>
-              <div className="demo mobile">{demo}</div>
             </form>
           )}
           <BookingTicket hall={hall} pkg={pkg} total={total} date={date} time={time} done={done} />

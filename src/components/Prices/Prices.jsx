@@ -1,8 +1,9 @@
 import { Fragment, useState, useSyncExternalStore } from 'react'
-import { FiArrowRight, FiCheck, FiChevronRight, FiClock, FiMonitor } from 'react-icons/fi'
+import { FiArrowRight, FiCheck, FiChevronRight } from 'react-icons/fi'
+import { FaClock } from 'react-icons/fa'
 import { packagesData } from '../../data/prices'
 import { hallsData } from '../../data/halls'
-import { ActivityIcon } from '../About/ActivityIcon'
+import { ActivityIcon } from '../ActivityIcon'
 import PackageScene from './PackageScene'
 import './Prices.css'
 
@@ -33,11 +34,11 @@ function PackageDetails({ pkg, hall, onBook }) {
         <h3>{pkg.name}</h3>
         <div className="prices__meta">
           <span>
-            <FiClock aria-hidden="true" />
+            <FaClock aria-hidden="true" />
             {duration(pkg.hours)}
           </span>
           <span>
-            <FiMonitor aria-hidden="true" />
+            <ActivityIcon name="screen" />
             {pkg.hall}
           </span>
         </div>
