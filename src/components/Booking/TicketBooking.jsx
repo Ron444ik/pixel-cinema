@@ -142,7 +142,7 @@ export default function TicketBooking({ request }) {
               <FiCheck />
               <h3>Заявка заполнена</h3>
               <p>Это демонстрация. Данные не отправлены, зал не забронирован.</p>
-              <button className="submit" onClick={() => setDone(false)}>
+              <button className="submit pixel-cta" onClick={() => setDone(false)}>
                 Заполнить ещё раз <FiArrowRight />
               </button>
             </div>
@@ -249,7 +249,7 @@ export default function TicketBooking({ request }) {
                   {expanded ? <FiMinus /> : <FiPlus />}
                   {expanded ? 'Скрыть' : 'Добавить'} комментарий
                 </button>
-                <button className="submit" type="submit">
+                <button className="submit pixel-cta" type="submit">
                   Отправить заявку <FiArrowRight />
                 </button>
               </div>

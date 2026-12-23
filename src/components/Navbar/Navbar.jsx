@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { FaTelegramPlane, FaVk } from 'react-icons/fa'
 import { FiArrowUp, FiMenu, FiX } from 'react-icons/fi'
 import MusicPlayer from '../MusicPlayer/MusicPlayer'
@@ -14,11 +14,24 @@ const links = [
   ['contacts', 'Контакты'],
 ]
 
+function positionHighlight(menu, button) {
+  if (!button) {
+    delete menu.dataset.highlight
+    return
+  }
+  menu.dataset.highlight = menu.dataset.highlight ? 'moving' : 'entering'
+  menu.style.setProperty('--highlight-x', button.offsetLeft + 'px')
+  menu.style.setProperty('--highlight-width', button.offsetWidth + 'px')
+}
+
 function highlightItem(event) {
   const button = event.currentTarget
-  const menu = button.closest('ul')
-  menu.style.setProperty('--line-x', button.offsetLeft + 'px')
-  menu.style.setProperty('--line-width', button.offsetWidth + 'px')
+  positionHighlight(button.closest('ul'), button)
+}
+
+function restoreHighlight(event) {
+  const menu = event.currentTarget
+  positionHighlight(menu, menu.querySelector('button:focus-visible') || menu.querySelector('button:hover'))
 }
 
 function BackToTop({ mobile = false }) {
@@ -39,6 +52,16 @@ const Navbar = ({ variant = 'classic' }) => {
   const [isScrolled, setIsScrolled] = useState(false)
   const [showTop, setShowTop] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const menuRef = useRef(null)
+
+  useEffect(() => {
+    const menu = menuRef.current
+    const observer = new ResizeObserver(() => {
+      positionHighlight(menu, menu.querySelector('button:hover') || menu.querySelector('button:focus-visible'))
+    })
+    observer.observe(menu)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -100,7 +123,12 @@ const Navbar = ({ variant = 'classic' }) => {
             PIXEL
           </button>
 
-          <ul className="navbar__menu">{renderLinks(false)}</ul>
+          <ul className="navbar__menu" ref={menuRef} onMouseLeave={restoreHighlight}
+            onBlur={event => {
+              if (!event.currentTarget.contains(event.relatedTarget)) restoreHighlight(event)
+            }}>
+            {renderLinks(false)}
+          </ul>
 
           {variant === 'cinematic' ? (
             <div className="navbar__contacts navbar__contacts--cinematic">

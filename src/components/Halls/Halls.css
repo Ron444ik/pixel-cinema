@@ -241,7 +241,7 @@
   justify-content: center;
   gap: 8px;
   min-height: 46px;
-  padding: 0 14px;
+  padding: 0 12px;
   border-radius: 12px;
   color: var(--button-ink);
   background: var(--button-bg);
@@ -252,7 +252,7 @@
   transition: background-color .25s, transform .2s, box-shadow .25s;
 }
 
-.hall-card__btn svg { font-size: 18px; transition: transform .25s; }
+.hall-card__btn svg { font-size: 17px; transition: transform .25s; }
 .hall-card__btn:active, .halls__controls button:active { transform: scale(.96); }
 
 .halls button:focus-visible {

@@ -107,7 +107,7 @@ export default function ContactSection() {
             />
           </dl>
           <a
-            className="contact-section__link"
+            className="contact-section__link pixel-cta"
             href={`https://yandex.ru/maps/?${query}`}
             target="_blank"
             rel="noopener noreferrer"

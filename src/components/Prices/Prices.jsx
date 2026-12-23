@@ -53,7 +53,7 @@ function PackageDetails({ pkg, hall, onBook }) {
           <strong>
             {rubles(pkg.price)} <del>{rubles(pkg.oldPrice)}</del>
           </strong>
-          <button type="button" className="prices__book" onClick={() => onBook(pkg, bookingHall)}>
+          <button type="button" className="prices__book pixel-cta" onClick={() => onBook(pkg, bookingHall)}>
             Забронировать <FiArrowRight aria-hidden="true" />
           </button>
         </div>

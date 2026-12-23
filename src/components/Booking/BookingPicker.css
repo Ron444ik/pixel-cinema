@@ -1,15 +1,13 @@
 .booking-panel .booking-mode {
   display: flex;
-  gap: 5px;
-  padding: 5px;
-  border: 1px solid #ffffff1c;
-  border-radius: 14px;
-  background: #0f0f11;
+  border-radius: 12px;
+  background: #000;
 }
 .booking-panel .booking-mode button {
   flex: 1;
   gap: 10px;
-  background: transparent;
+  background: #000;
+  border-radius: 12px;
   color: var(--text-gray);
   border: 0;
   font-size: var(--type-ui);
@@ -17,9 +15,8 @@
   height: 44px;
 }
 .booking-panel .booking-mode .isOn {
-  background: #ffda18;
+  background: var(--accent-yellow);
   color: var(--text-ink);
-  border-radius: 10px;
 }
 
 .booking-panel .session-fields {
@@ -213,7 +210,9 @@
   .booking-panel .picker-trigger:hover {
     border-color: #ffda1899;
   }
-  .booking-panel .booking-mode button:not(.isOn):hover,
+  .booking-panel .booking-mode button:not(.isOn):hover {
+    color: var(--accent-yellow);
+  }
   .booking-panel .picker-panel button:enabled:not([aria-pressed='true']):hover {
     background: #ffffff0d;
     color: var(--accent-yellow);
